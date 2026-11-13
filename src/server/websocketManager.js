@@ -133,7 +133,7 @@ class WebSocketManager {
 
       // 1. 处理纯文本消息（定时任务结果等）
       if (typeof messageData === 'string' && !messageData.startsWith('{')) {
-        // 🎯 定时任务结果消息，直接显示
+        // 定时任务结果消息，直接显示
         window.$snackbar?.success(messageData )
         return
     }

@@ -684,7 +684,7 @@ const expandChildren = async (comment) => {
 
   // 优先使用缓存数据
   if (comment.cachedChildren && comment.cachedChildren.length > 0) {
-    console.log(`🎯 使用缓存数据恢复评论 ${comment.id}，共 ${comment.cachedChildren.length} 条`)
+    console.log(`使用缓存数据恢复评论 ${comment.id}，共 ${comment.cachedChildren.length} 条`)
     comment.displayChildren = [...comment.cachedChildren]
     comment.hasMoreChild = comment.cachedHasMore || false
     return
