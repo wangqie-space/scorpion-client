@@ -219,7 +219,7 @@
 import { ref, computed, defineAsyncComponent } from 'vue'
 import { useDisplay } from 'vuetify'
 import { watch } from 'vue'
-import { deleteFavoriteApi, userFavoritesApi, getUserCommentsApi,deleteCommentApi } from '@/api/user'
+import { deleteFavoriteApi, userFavoritesApi, getUserCommentsApi, deleteCommentApi } from '@/api/user'
 import { articleDetailApi, articleListApi } from '@/api/article'
 import { useConfigStore } from '@/store/config.js'
 import AppProfile from './AppProfile.vue'

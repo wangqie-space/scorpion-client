@@ -105,7 +105,7 @@
 </template>
 
 <script setup>
-import { ref,onMounted,watch, provide, computed } from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router';
 import AppArticleItem from './components/AppArticleItem.vue';
 import AppArticleItemSkeleton from './components/AppArticleItemSkeleton.vue';

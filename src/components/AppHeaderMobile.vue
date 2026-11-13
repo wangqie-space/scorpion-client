@@ -147,7 +147,7 @@
 </template>
 
 <script setup>
-import { inject, watch, computed, onMounted } from 'vue'
+import { inject, watch, computed } from 'vue'
 import { useDisplay, useTheme } from 'vuetify'
 import { useRouter } from 'vue-router'
 import emitter from '@/utils/event-bus.js'
