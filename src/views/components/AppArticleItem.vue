@@ -165,7 +165,7 @@ const themeStore = useThemeStore()
 /* ============================================================
    卡片布局与元信息
    ============================================================ */
-.metadata{
+.metadata {
     padding-top: 8px;
     /* 去 Vuetify .pb-1 的 4px：内容底要贴住盒底（= 封面底） */
     padding-bottom: 0 !important;
@@ -207,7 +207,7 @@ const themeStore = useThemeStore()
    标题与简介截断
    ============================================================ */
 /* sm 端-单行截断 */
-.v-list-item-title .truncate-single{
+.v-list-item-title .truncate-single {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -324,7 +324,7 @@ const themeStore = useThemeStore()
   }
 }
 
-:deep(.v-list-item){
+:deep(.v-list-item) {
   padding-bottom: 10px !important;
   padding-top: 10px !important;
 }

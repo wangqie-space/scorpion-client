@@ -113,7 +113,7 @@ const handleCopyClick = (e) => {
 // ============================================================
 // 公告图片样式
 // ============================================================
-:deep(.v-md-editor-preview img){
+:deep(.v-md-editor-preview img) {
     display: block !important;
     width: 350px;
     margin: auto !important;

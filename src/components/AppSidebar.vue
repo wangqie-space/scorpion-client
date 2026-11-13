@@ -723,7 +723,7 @@ onUnmounted(() => {
 
 /* 骨架图没有 customImg 类，spacer 会落在默认 16px，把内容列推右 6px —— 与真实图一起压到 10px */
 :deep(.customImg+.v-list-item__spacer),
-:deep(.sidebar-skeleton-img+.v-list-item__spacer){
+:deep(.sidebar-skeleton-img+.v-list-item__spacer) {
     width: 10px !important; /* 调整为更小的值 */
 }
 

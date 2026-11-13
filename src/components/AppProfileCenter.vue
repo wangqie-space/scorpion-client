@@ -420,7 +420,7 @@ watch(tab, (newTab) => {
 }
 
 :deep(.full-width-pagination .v-pagination__item,
-.full-width-pagination .v-pagination__navigation ){
+.full-width-pagination .v-pagination__navigation ) {
   flex: 1;  /* 让所有项均匀分配剩余空间 */
   max-width: calc(100% / 8); /* 根据 total-visible 调整 */
   margin: 0 !important; /* 移除默认外边距 */
