@@ -82,20 +82,20 @@
 </template>
 
 <script setup>
-import { articleDetailApi, toggleFavoriteApi, updateViewCountApi } from '@/api/article';
-import { onMounted, ref, shallowRef, watch, nextTick, computed } from 'vue';
-import { useDisplay } from 'vuetify';
-import { useRoute, useRouter } from 'vue-router';
+import { articleDetailApi, toggleFavoriteApi, updateViewCountApi } from '@/api/article'
+import { onMounted, ref, shallowRef, watch, nextTick, computed } from 'vue'
+import { useDisplay } from 'vuetify'
+import { useRoute, useRouter } from 'vue-router'
 import emitter from '@/utils/event-bus.js'
-import { useUserStore } from '@/store/user';
-import { useThemeStore } from '@/store/theme';
-import { createMarkdownPreview } from '@/utils/markdown-config';
-import { useConfigStore } from '@/store/config';
+import { useUserStore } from '@/store/user'
+import { useThemeStore } from '@/store/theme'
+import { createMarkdownPreview } from '@/utils/markdown-config'
+import { useConfigStore } from '@/store/config'
 import AppComment from '@/components/AppComment.vue'
 import AppMobileRelated from '@/components/AppMobileRelated.vue'
 import AppArticleToc from '@/components/AppArticleToc.vue'
 import AppBackToTop from '@/components/AppBackToTop.vue'
-import { usePageSkeletonReporter } from '@/composables/usePageSkeleton';
+import { usePageSkeletonReporter } from '@/composables/usePageSkeleton'
 
 // ============================================================
 // 数据
@@ -105,34 +105,34 @@ const userStore = useUserStore()
 // 判断用户是否已登录（统一走 store getter：cookie 模式看 user 展示缓存，jwt 模式看 token+user）
 const isLoggedIn = computed(() => userStore.isLoggedIn)
 
-const preview = ref(null);
-const tocRef = ref(null);
-const backToTopRef = ref(null);
-const hasToc = ref(false);
-const route = useRoute();
-const router = useRouter();
-const props = defineProps(['id']);
-const article = ref({ title: '', content: '' });
-const cateArticles = ref([]);
-const tags = ref([]);
-const isFavorite = ref(false);
-const favoriteLoading = ref(false);
+const preview = ref(null)
+const tocRef = ref(null)
+const backToTopRef = ref(null)
+const hasToc = ref(false)
+const route = useRoute()
+const router = useRouter()
+const props = defineProps(['id'])
+const article = ref({ title: '', content: '' })
+const cateArticles = ref([])
+const tags = ref([])
+const isFavorite = ref(false)
+const favoriteLoading = ref(false)
 // 骨架屏：加载状态
-const isLoading = ref(true);
+const isLoading = ref(true)
 // 骨架屏内容行组数：移动端 2 组，PC 3 组
-const display = useDisplay();
-const skeletonLineGroups = computed(() => (display.mobile.value ? 2 : 3));
+const display = useDisplay()
+const skeletonLineGroups = computed(() => (display.mobile.value ? 2 : 3))
 // xs（< 600px）：标题缩一档的开关，尺寸见样式区 .detail-xs
-const { xs } = useDisplay();
+const { xs } = useDisplay()
 // 文章详情是否真正加载完毕：isLoading=false 且已拿到文章数据（覆盖路由切换中 / 文章不存在等路径）
-const isArticleLoaded = computed(() => !isLoading.value && !!article.value.id);
+const isArticleLoaded = computed(() => !isLoading.value && !!article.value.id)
 // 正文是否加载完成：手动预加载 Markdown（异步），完成后置 true；
 // 骨架屏持续到此时，标题与正文一起出现，相关文章/标签/收藏也随之同步
-const markdownReady = ref(false);
+const markdownReady = ref(false)
 // 标题 + 正文骨架屏是否可见：正文就绪前一直显示
-const showSkeleton = computed(() => isLoading.value || !markdownReady.value);
+const showSkeleton = computed(() => isLoading.value || !markdownReady.value)
 // 骨架屏期间隐藏页脚
-usePageSkeletonReporter(showSkeleton);
+usePageSkeletonReporter(showSkeleton)
 
 // 系统配置
 const configStore = useConfigStore()
@@ -140,24 +140,24 @@ const configStore = useConfigStore()
 // 手动预加载 Markdown 组件（异步），完成后存组件并置 markdownReady：
 // 不用 defineAsyncComponent，因为那只有在正文组件挂载后才赋 preview，
 // 无法在骨架屏阶段提前感知「正文就绪」，也就没法让标题与正文一起出现
-const MarkdownPreviewComponent = shallowRef(null);
+const MarkdownPreviewComponent = shallowRef(null)
 
 // ============================================================
 // Markdown 加载
 // ============================================================
 const loadMarkdown = async (force = false) => {
   // 已加载则跳过，避免路由切换时重复加载导致骨架屏闪烁
-  if (!force && MarkdownPreviewComponent.value) return;
-  markdownReady.value = false;
+  if (!force && MarkdownPreviewComponent.value) return
+  markdownReady.value = false
   try {
-    MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme());
+    MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme())
   } catch (e) {
-    console.error('Markdown 加载失败', e);
-    MarkdownPreviewComponent.value = null;
+    console.error('Markdown 加载失败', e)
+    MarkdownPreviewComponent.value = null
   } finally {
-    markdownReady.value = true;
+    markdownReady.value = true
   }
-};
+}
 
 // ============================================================
 // 文章详情
@@ -170,7 +170,7 @@ const renderArticleItem = async() => {
   isLoading.value = true
   let res
   try {
-    res = await articleDetailApi(id);
+    res = await articleDetailApi(id)
   } catch (e) {
     // 资源不存在（后端 405，如 detail/1、detail/sssw 无对应文章）：直接跳 404，不弹提示
     // 其余错误（网络超时/断网/服务异常）已由 http.js 拦截器统一提示，回首页兜底
@@ -186,13 +186,13 @@ const renderArticleItem = async() => {
   // 期间路由已切走：本次结果作废，不覆盖正文也不 emit，否则会把这篇的相关文章写到别的页面
   if (String(id) !== String(route.params.id)) return
 
-  article.value = res.data.articleItem;
-  isFavorite.value = res.data.isFavorite || false;
-  cateArticles.value = res.data.cateArticles;
-  tags.value = res.data.tags;
+  article.value = res.data.articleItem
+  isFavorite.value = res.data.isFavorite || false
+  cateArticles.value = res.data.cateArticles
+  tags.value = res.data.tags
 
   // 异步预加载正文 Markdown（markdownReady 驱动骨架屏 → 标题与正文一起出现）
-  await loadMarkdown();
+  await loadMarkdown()
 
   // 正文就绪后才发相关文章：侧栏只认这个事件，早发会让它先于正文落位（刷新详情页时最明显）
   // 等待期间路由可能又切走，故再查一次代次，否则会把这篇的相关文章写到别的页面
@@ -201,34 +201,34 @@ const renderArticleItem = async() => {
   emitter.emit('detail-data', {
     cateArticles: cateArticles.value,
     tags: tags.value
-  });
+  })
 
   nextTick(() => {
-    tocRef.value?.generateAnchors();
-    hasToc.value = tocRef.value?.getHasToc() ?? false;
-    backToTopRef.value?.recalculatePosition();
-  });
-};
+    tocRef.value?.generateAnchors()
+    hasToc.value = tocRef.value?.getHasToc() ?? false
+    backToTopRef.value?.recalculatePosition()
+  })
+}
 
 // 异步 Markdown 组件挂载完成后重建目录与定位：
 // renderArticleItem 里的 nextTick 执行时 Markdown 可能尚未加载完成，preview 仍为 null
 watch(preview, (val) => {
-  if (!val) return;
+  if (!val) return
   nextTick(() => {
-    tocRef.value?.generateAnchors();
-    hasToc.value = tocRef.value?.getHasToc() ?? false;
-    backToTopRef.value?.recalculatePosition();
-  });
-});
+    tocRef.value?.generateAnchors()
+    hasToc.value = tocRef.value?.getHasToc() ?? false
+    backToTopRef.value?.recalculatePosition()
+  })
+})
 
 const updateFavoriteIcon  = async() => {
-  const res = await articleDetailApi(props.id);
-  isFavorite.value = res.data.isFavorite || false;
-};
+  const res = await articleDetailApi(props.id)
+  isFavorite.value = res.data.isFavorite || false
+}
 
 // 添加处理刷新评论数方法
 const handleCommentCountChange = async () => {
-  const res = await articleDetailApi(props.id);
+  const res = await articleDetailApi(props.id)
   article.value.commentCount = res.data.articleItem.commentCount
 }
 
@@ -237,27 +237,27 @@ const handleFavoriteToggle = async () => {
   // 检查是否登录（统一走 store getter：cookie 模式看 user 展示缓存，jwt 模式看 token+user）
   if (!isLoggedIn.value) {
     // 未登录，直接触发登录弹窗（不弹 snackbar，与「登录后参与评论」入口保持一致）
-    emitter.emit('loginDialogVisible', true);
-    return;
+    emitter.emit('loginDialogVisible', true)
+    return
   }
 
-  favoriteLoading.value = true;
+  favoriteLoading.value = true
   try {
-    const res = await toggleFavoriteApi(article.value.id);
-    isFavorite.value = res.data.isFavorite;
+    const res = await toggleFavoriteApi(article.value.id)
+    isFavorite.value = res.data.isFavorite
       // 更新文章收藏数显示
       if (res.data.isFavorite) {
-        article.value.favoriteCount = (article.value.favoriteCount || 0) + 1;
+        article.value.favoriteCount = (article.value.favoriteCount || 0) + 1
       } else {
-        article.value.favoriteCount = Math.max(0, (article.value.favoriteCount || 0) - 1);
+        article.value.favoriteCount = Math.max(0, (article.value.favoriteCount || 0) - 1)
       }
   } catch (error) {
     // 401（业务码/HTTP）已由 http.js 拦截器统一清理并提示，此处仅记录，不做重复处理
-    console.error('收藏操作失败', error);
+    console.error('收藏操作失败', error)
   } finally {
-    favoriteLoading.value = false;
+    favoriteLoading.value = false
   }
-};
+}
 
 // ============================================================
 // 代码块复制
@@ -283,39 +283,39 @@ const themeStore = useThemeStore()
 
 // 配置的编辑器主题变化（github↔vuepress）时强制重新加载 Markdown
 watch(() => configStore.getArticleTheme(), () => {
-  if (isArticleLoaded.value) loadMarkdown(true);
-});
+  if (isArticleLoaded.value) loadMarkdown(true)
+})
 
 // ============================================================
 // 生命周期
 // ============================================================
 onMounted(() => {
-  renderArticleItem();
-});
+  renderArticleItem()
+})
 
 watch(() => route.params.id, (newId) => {
-  if (newId) renderArticleItem();
-});
+  if (newId) renderArticleItem()
+})
 
 // 监听主题切换，重建 TOC 目录
 watch(() => themeStore.isDark, () => {
-  const scrollY = window.scrollY;
+  const scrollY = window.scrollY
   nextTick(() => {
     setTimeout(() => {
-      tocRef.value?.generateAnchors();
+      tocRef.value?.generateAnchors()
       // 恢复滚动位置，避免主题切换导致页面跳动
-      window.scrollTo({ top: scrollY });
-    }, 100);
-  });
-});
+      window.scrollTo({ top: scrollY })
+    }, 100)
+  })
+})
 
 watch(() => isLoggedIn.value, () => {
   if (isLoggedIn.value) {
-    updateFavoriteIcon();
+    updateFavoriteIcon()
   } else {
-    isFavorite.value = false;
+    isFavorite.value = false
   }
-}, { immediate: false }); // 页面初始化时不触发，避免重复请求
+}, { immediate: false }) // 页面初始化时不触发，避免重复请求
 </script>
 
 <style scoped>

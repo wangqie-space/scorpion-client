@@ -74,10 +74,10 @@
   </template>
 
 <script setup>
-import { useConfigStore } from '@/store/config';
-import { useThemeStore } from '@/store/theme';
-import { useDisplay } from 'vuetify';
-import coverRect from '@/assets/images/cover-rect.png';
+import { useConfigStore } from '@/store/config'
+import { useThemeStore } from '@/store/theme'
+import { useDisplay } from 'vuetify'
+import coverRect from '@/assets/images/cover-rect.png'
 
 // ============================================================
 // 数据

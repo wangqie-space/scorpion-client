@@ -15,7 +15,7 @@ export const AUTH_REQUIRED_PATHS = [
   '/user/userComment/',       // DELETE 删除评论
   '/user/msg/comment/reply',  // POST 发表评论/回复
   '/user/msg/comment/byId/',  // DELETE 按 id 删评论
-];
+]
 
 /**
  * 判断请求路径是否需要携带 token
@@ -26,9 +26,9 @@ export const isAuthRequired = (url) => {
   return AUTH_REQUIRED_PATHS.some(path => {
     // 如果路径以 '/' 结尾，说明是前缀匹配
     if (path.endsWith('/')) {
-      return url.startsWith(path);
+      return url.startsWith(path)
     }
     // 否则精确匹配
-    return url === path || url.includes(path);
-  });
-};
+    return url === path || url.includes(path)
+  })
+}

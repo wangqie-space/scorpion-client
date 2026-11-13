@@ -1,8 +1,8 @@
 import { useUserStore } from '@/store/user'
 import { useConfigStore } from '@/store/config'
-import router from '@/router';
+import router from '@/router'
 import emitter from '@/utils/event-bus.js'
-import { userLogoutApi } from '@/api/user';
+import { userLogoutApi } from '@/api/user'
 import { StealthStorage } from '@/utils/stealthStorage'
 
 class WebSocketManager {

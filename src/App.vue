@@ -13,10 +13,10 @@
 
 <script setup>
 import { onMounted } from 'vue'
-import AppSnackbar from './components/AppSnackbar.vue';
-import AppDialog from './components/AppDialog.vue';
-import AppRouteLoading from './components/AppRouteLoading.vue';
-import { useConfigStore } from './store/config.js';
+import AppSnackbar from './components/AppSnackbar.vue'
+import AppDialog from './components/AppDialog.vue'
+import AppRouteLoading from './components/AppRouteLoading.vue'
+import { useConfigStore } from './store/config.js'
 import { useUserStore } from './store/user.js'
 import {useWebSocket} from '@/server/useWebSocket'
 import websocketManager from '@/server/websocketManager'

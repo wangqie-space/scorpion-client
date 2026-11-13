@@ -115,17 +115,17 @@
 
 <script setup>
 import { nextTick, onMounted, onUnmounted, ref, watch, computed } from 'vue'
-import { useRoute } from 'vue-router';
-import AppBlogBox from './AppBlogBox.vue';
-import AppNoticeSnackbar from './AppNoticeSnackbar.vue';
-import AppNoticeDialog from './AppNoticeDialog.vue';
+import { useRoute } from 'vue-router'
+import AppBlogBox from './AppBlogBox.vue'
+import AppNoticeSnackbar from './AppNoticeSnackbar.vue'
+import AppNoticeDialog from './AppNoticeDialog.vue'
 import { useConfigStore } from '@/store/config'
 import { useTagStore } from '@/store/tag'
 import { useDisplay } from 'vuetify'
-import { hotListApi, latestListApi, tagListApi } from '@/api/article';
+import { hotListApi, latestListApi, tagListApi } from '@/api/article'
 import emitter from '@/utils/event-bus.js'
-import { useSearch } from '@/utils/useSearch';
-import coverRect from '@/assets/images/cover-rect.png';
+import { useSearch } from '@/utils/useSearch'
+import coverRect from '@/assets/images/cover-rect.png'
 import { getCurrentNoticeListApi, connectNoticeSSE, disconnectNoticeSSE } from '@/api/notice'
 import { StealthStorage } from '@/utils/stealthStorage'
 
@@ -282,7 +282,7 @@ const handleNoticeAction = () => {
 const user = ref({
     username: 'JohnDoe',
     email: 'johndoe@example.com',
-});
+})
 
 const hotBlogs = ref([])
 const latestBlogs = ref([])

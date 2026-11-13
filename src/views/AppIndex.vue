@@ -106,15 +106,15 @@
 
 <script setup>
 import { ref, onMounted, watch, computed } from 'vue'
-import { useRoute, useRouter } from 'vue-router';
-import AppArticleItem from './components/AppArticleItem.vue';
-import AppArticleItemSkeleton from './components/AppArticleItemSkeleton.vue';
-import { useConfigStore } from '@/store/config';
-import { useDisplay } from 'vuetify';
-import { articleListApi } from '@/api/article';
+import { useRoute, useRouter } from 'vue-router'
+import AppArticleItem from './components/AppArticleItem.vue'
+import AppArticleItemSkeleton from './components/AppArticleItemSkeleton.vue'
+import { useConfigStore } from '@/store/config'
+import { useDisplay } from 'vuetify'
+import { articleListApi } from '@/api/article'
 import { mdToPlainText } from '@/utils/useExtractText'
-import { useDialogFontScale } from '@/composables/useDialogFontScale';
-import { usePageSkeletonReporter } from '@/composables/usePageSkeleton';
+import { useDialogFontScale } from '@/composables/useDialogFontScale'
+import { usePageSkeletonReporter } from '@/composables/usePageSkeleton'
 
 // ============================================================
 // 数据
@@ -327,11 +327,11 @@ onMounted(() => {
 const handleAutoDescription = (item) => {
     switch (item.isAutoDescription) {
     case 1: // 刻意留空
-      return '';
+      return ''
     case 0: // 自动生成
-      return mdToPlainText(item.description) || '暂无内容摘要';
+      return mdToPlainText(item.description) || '暂无内容摘要'
     default: // 自定义或 null
-      return item.description;
+      return item.description
   }
 }
 </script>

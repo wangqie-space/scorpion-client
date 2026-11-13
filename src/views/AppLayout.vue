@@ -39,16 +39,16 @@
 </template>
 
 <script setup>
-import { cateListApi } from '@/api/article';
-import AppSidebar from '@/components/AppSidebar.vue';
-import AppBreadcrumb from '@/components/AppBreadcrumb.vue';
-import AppCarousel from '@/components/AppCarousel.vue';
-import AppHeader from '@/components/AppHeader.vue';
-import AppFooter from '@/components/AppFooter.vue';
-import { computed, ref } from 'vue';
-import { useRoute } from 'vue-router';
-import { useDisplay } from 'vuetify';
-import { useConfigStore } from '@/store/config';
+import { cateListApi } from '@/api/article'
+import AppSidebar from '@/components/AppSidebar.vue'
+import AppBreadcrumb from '@/components/AppBreadcrumb.vue'
+import AppCarousel from '@/components/AppCarousel.vue'
+import AppHeader from '@/components/AppHeader.vue'
+import AppFooter from '@/components/AppFooter.vue'
+import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { useDisplay } from 'vuetify'
+import { useConfigStore } from '@/store/config'
 
 // ============================================================
 // 数据
