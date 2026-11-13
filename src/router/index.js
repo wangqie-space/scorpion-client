@@ -12,6 +12,10 @@ const AppAbout = () => import('@/views/AppAbout.vue')
 const AppFriendLink = () => import('@/views/AppFriendLink.vue')
 const AppProfileCenter = () => import('@/components/AppProfileCenter.vue')
 const AppNotFound = () => import('@/views/AppNotFound.vue')
+const AppTest = () => import('@/views/AppTest.vue')
+
+// 演示页面（测试页）总开关，开发环境开启，测试与生产环境关闭
+const SHOW_DEMO_PAGES = ['development', 'local-cookie'].includes(import.meta.env.MODE)
 
 // 路由规则
 const routes = [
@@ -20,6 +24,7 @@ const routes = [
         {path:"/friendLink",component:AppFriendLink},
         {path:"/about",component:AppAbout},
         {path:"/404",name:'NotFound',component:AppNotFound},
+        {path:"/test",name:'test',component:AppTest},
         {
             path: '/profile',
             name: 'Profile',
@@ -123,8 +128,10 @@ router.beforeEach(async(to, from, next) => {
   const userStore = useUserStore()
   const configStore = useConfigStore()
 
-  // 友链、关于页面配置关闭时，统一拦截跳转 404（按 matched 判定，大小写/尾斜杠写法同样生效）
+  // 友链、关于页配置关闭或测试页开关关闭时，统一拦截跳转 404
+  // 均按 matched 判定，大小写/尾斜杠写法同样生效
   if (
+    (matchesRoutePath(to, '/test') && !SHOW_DEMO_PAGES) ||
     (matchesRoutePath(to, '/friendLink') && !configStore.getFriendLinkEnabled()) ||
     (matchesRoutePath(to, '/about') && !configStore.getAboutEnabled())
   ) {
