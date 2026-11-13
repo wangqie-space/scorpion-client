@@ -291,14 +291,20 @@
 
 <script setup>
 import { computed, reactive, ref, watch } from 'vue';
-import { useDisplay } from 'vuetify'
-import { useConfigStore } from '@/store/config';
+import { onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import AppTermsDialog from '@/components/AppTermsDialog.vue'
 import AppEmailCodeField from '@/components/AppEmailCodeField.vue'
+import { useConfigStore } from '@/store/config';
+import { useUserStore } from '@/store/user';
+import { useDisplay } from 'vuetify'
 import { loadCaptchaComponent } from '@/utils/loadCaptcha'
 import { SERVICE_TERMS, PRIVACY_POLICY } from '@/utils/terms'
 import { PASSWORD_REGEX, PASSWORD_MESSAGE } from '@/utils/password'
 import { usePasswordVisibility } from '@/utils/passwordVisibility'
+import emitter from '@/utils/event-bus.js'
+import { userLoginApi, userRegisterApi, userPasswordResetApi } from '@/api/user';
+import { isCookieMode } from '@/utils/auth';
 
 // ============================================================
 // 数据
@@ -323,8 +329,6 @@ const registerCaptchaIsText = computed(() => registerCaptchaRef.value?.isTextTyp
 const dialogVisible = ref(false)
 
 const step = ref(1)
-
-import emitter from '@/utils/event-bus.js'
 
 const handleWidth = computed(()=>{
     if(display.smAndDown.value){
@@ -355,12 +359,6 @@ emitter.on('loginDialogVisible',param => {
         step.value = 1
     }
 })
-
-import { onUnmounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { userLoginApi, userRegisterApi, userPasswordResetApi } from '@/api/user';
-import { useUserStore } from '@/store/user';
-import { isCookieMode } from '@/utils/auth';
 
 onUnmounted(() => {
     emitter.off('loginDialogVisible')

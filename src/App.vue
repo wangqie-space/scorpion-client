@@ -12,13 +12,14 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import AppSnackbar from './components/AppSnackbar.vue';
 import AppDialog from './components/AppDialog.vue';
 import AppRouteLoading from './components/AppRouteLoading.vue';
-import {useWebSocket} from '@/server/useWebSocket'
-import { onMounted } from 'vue'
 import { useConfigStore } from './store/config.js';
 import { useUserStore } from './store/user.js'
+import {useWebSocket} from '@/server/useWebSocket'
+import websocketManager from '@/server/websocketManager'
 import { loadClientConfig } from './router'
 
 // ============================================================
@@ -29,7 +30,6 @@ const userStore = useUserStore()
 
 // 初始化 WebSocket
 const { initWebSocketListener } = useWebSocket()
-import websocketManager from '@/server/websocketManager'
 
 // ============================================================
 // 生命周期

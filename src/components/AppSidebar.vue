@@ -115,21 +115,24 @@
 
 <script setup>
 import { nextTick, onMounted,onUnmounted,ref, watch, computed } from 'vue'
-import { useDisplay } from 'vuetify'
+import { useRoute } from 'vue-router';
 import AppBlogBox from './AppBlogBox.vue';
 import AppNoticeSnackbar from './AppNoticeSnackbar.vue';
 import AppNoticeDialog from './AppNoticeDialog.vue';
+import { useConfigStore } from '@/store/config'
+import { useTagStore } from '@/store/tag'
+import { useDisplay } from 'vuetify'
 import { hotListApi, latestListApi, tagListApi } from '@/api/article';
+import emitter from '@/utils/event-bus.js'
+import { useSearch } from '@/utils/useSearch';
+import coverRect from '@/assets/images/cover-rect.png';
+import { getCurrentNoticeListApi, connectNoticeSSE, disconnectNoticeSSE } from '@/api/notice'
+import { StealthStorage } from '@/utils/stealthStorage'
 
 // ============================================================
 // 数据
 // ============================================================
 const keyword = ref('')
-// 全局总线
-import emitter from '@/utils/event-bus.js'
-import { useRoute } from 'vue-router';
-import { useSearch } from '@/utils/useSearch';
-import coverRect from '@/assets/images/cover-rect.png';
 const route = useRoute()
 // 是否详情页：这张卡片在详情页归「相关文章」，全局「最新发布」不参与
 // 按路由名判定，兼容 /DETAIL/:id 这类大小写写法（Vue Router 匹配不区分大小写）
@@ -140,11 +143,6 @@ const {triggerSearch} = useSearch()
 // ============================================================
 // 公告相关（新增）
 // ============================================================
-import { getCurrentNoticeListApi, connectNoticeSSE, disconnectNoticeSSE } from '@/api/notice'
-import { StealthStorage } from '@/utils/stealthStorage'
-import { useConfigStore } from '@/store/config'
-import { useTagStore } from '@/store/tag'
-
 const configStore = useConfigStore()
 const tagStore = useTagStore()
 const normalNotice = ref('')        // 普通消息内容

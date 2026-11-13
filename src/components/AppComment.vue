@@ -323,13 +323,12 @@
 
 <script setup>
 import { ref, onMounted, watch, computed, nextTick } from 'vue'
+import AppEmojiPicker from './AppEmojiPicker.vue'
+import AppReplyInput from './AppReplyInput.vue'
 import { useUserStore } from '@/store/user'
 import { useConfigStore } from '@/store/config'
 import emitter from '@/utils/event-bus.js'
-
 import { getCommentsApi, addCommentApi, getChildCommentsApi, deleteCommentApi, getFriendLinkCommentApi } from '@/api/comment'
-import AppEmojiPicker from './AppEmojiPicker.vue'
-import AppReplyInput from './AppReplyInput.vue'
 import { useDialogFontScale } from '@/composables/useDialogFontScale'
 
 // ============================================================

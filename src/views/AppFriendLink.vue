@@ -96,17 +96,18 @@
 <script setup>
 import { ref, computed  } from 'vue'
 import AppComment from '@/components/AppComment.vue'
-import { getFriendLinkCommentCountApi } from '@/api/comment'
 import { useConfigStore } from '@/store/config'
 import { useUserStore } from '@/store/user'
+import { useDisplay } from 'vuetify'
+import { getFriendLinkCommentCountApi } from '@/api/comment'
+import { getClientFriendLinkListApi } from '@/api/friendLink'
+import { useDialogFontScale } from '@/composables/useDialogFontScale'
+
 const configStore = useConfigStore()
 const userStore = useUserStore()
 
 // 评论区可见性（与 AppDetail 一致）：登录开关只关登录入口，已登录用户不受影响
 const isLoggedIn = computed(() => userStore.isLoggedIn)
-import { useDisplay } from 'vuetify'
-import { getClientFriendLinkListApi } from '@/api/friendLink'
-import { useDialogFontScale } from '@/composables/useDialogFontScale'
 
 // 空状态字号缩放（移动端 0.8）
 const scale = useDialogFontScale()

@@ -105,13 +105,14 @@
 </template>
 
 <script setup>
-import { articleListApi } from '@/api/article';
+import { ref,onMounted,watch, provide, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router';
 import AppArticleItem from './components/AppArticleItem.vue';
 import AppArticleItemSkeleton from './components/AppArticleItemSkeleton.vue';
-import { ref,onMounted,watch, provide, computed } from 'vue'
-import { useDisplay } from 'vuetify';
-import { mdToPlainText } from '@/utils/useExtractText'
 import { useConfigStore } from '@/store/config';
+import { useDisplay } from 'vuetify';
+import { articleListApi } from '@/api/article';
+import { mdToPlainText } from '@/utils/useExtractText'
 import { useDialogFontScale } from '@/composables/useDialogFontScale';
 import { usePageSkeletonReporter } from '@/composables/usePageSkeleton';
 
@@ -130,8 +131,6 @@ const scrollLoading = ref(false) // 滚动加载状态
 
 // 列表骨架屏期间隐藏页脚
 usePageSkeletonReporter(isLoading)
-
-import { useRoute, useRouter } from 'vue-router';
 
 const route = useRoute()
 const router = useRouter()
