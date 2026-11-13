@@ -200,7 +200,7 @@
         </v-card-title>
         <v-divider></v-divider>
         <v-card-text class="pt-4">
-          <v-alert type="warning" variant="tonal" density="compact" class="mb-4">
+          <v-alert type="error" variant="tonal" density="compact" class="mb-4">
             注销后账号将被删除且无法恢复
           </v-alert>
           <v-form ref="cancelFormRef">
