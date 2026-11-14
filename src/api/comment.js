@@ -33,7 +33,7 @@ export const addCommentApi = (data) =>
  * @param {Number} pageSize 每页数量
  * @returns {Promise}
  */
-export const getChildCommentsApi = (commentId,pageNum,pageSize) =>
+export const getChildCommentsApi = (commentId, pageNum, pageSize) =>
   http.get(`/user/msg/comment/child/${commentId}/${pageNum}/${pageSize}`)
 
 /**

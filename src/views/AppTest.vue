@@ -25,7 +25,7 @@
   </template>
 
 <script setup>
-import { useDisplay} from 'vuetify'
+import { useDisplay } from 'vuetify'
 const { name, mobile } = useDisplay()
 </script>
 

@@ -1,6 +1,6 @@
 import AppIndex from '@/views/AppIndex.vue'
 import AppLayout from '@/views/AppLayout.vue'
-import {createRouter, createWebHistory, START_LOCATION} from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import { useUserStore } from '@/store/user'
 import { useConfigStore } from '@/store/config'
 import { startRouteLoading, stopRouteLoading } from '@/composables/useRouteLoading'
@@ -19,12 +19,12 @@ const SHOW_DEMO_PAGES = ['development', 'local-cookie'].includes(import.meta.env
 
 // 路由规则
 const routes = [
-    {path:"/",component :AppLayout,children:[
-        {path:"",component:AppIndex},
-        {path:"/friendLink",component:AppFriendLink},
-        {path:"/about",component:AppAbout},
-        {path:"/404",name:'NotFound',component:AppNotFound},
-        {path:"/test",name:'test',component:AppTest},
+    { path: "/", component: AppLayout, children: [
+        { path: "", component: AppIndex },
+        { path: "/friendLink", component: AppFriendLink },
+        { path: "/about", component: AppAbout },
+        { path: "/404", name: 'NotFound', component: AppNotFound },
+        { path: "/test", name: 'test', component: AppTest },
         {
             path: '/profile',
             name: 'Profile',
@@ -33,15 +33,15 @@ const routes = [
             // routeLoading：懒加载 chunk + 守卫 await verifyLogin 期间无任何反馈
             meta: { requiresAuth: true, routeLoading: true }
         },
-        {path:"/detail/:id",name:'detail',component:AppDetail,props:true},
-        {path:'/:pathMatch(.*)*',redirect:'/404'},
-    ]}
+        { path: "/detail/:id", name: 'detail', component: AppDetail, props: true },
+        { path: '/:pathMatch(.*)*', redirect: '/404' },
+    ] }
 ]
 
 // 创建路由对象
 
 const router = createRouter({
-    history:createWebHistory(import.meta.env.VITE_ROUTER_URL), // 采用 html5 路由模式
+    history: createWebHistory(import.meta.env.VITE_ROUTER_URL), // 采用 html5 路由模式
     routes,
     // 传了 scrollBehavior，vue-router 才置 scrollRestoration = manual 并接管滚动；
     // 不传则刷新时由浏览器恢复位置，afterEach 里的 scrollTo 拦不住

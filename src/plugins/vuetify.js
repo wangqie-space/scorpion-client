@@ -5,8 +5,8 @@ export default {
     theme: themeConfig,
     icons: iconsConfig,
     defaults: {
-      VBtn: { variant: 'outlined'},
-      MyButton: { variant: 'tonal',color:'primary'},
+      VBtn: { variant: 'outlined' },
+      MyButton: { variant: 'tonal', color: 'primary' },
     },
     aliases: {
       MyButton: VBtn, // 继承全局 VBtn 配置

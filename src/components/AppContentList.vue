@@ -310,7 +310,7 @@ const props = defineProps({
     default: () => ['title']
   },
   // 是否隐藏标题行，（true=隐藏标题行，false=不隐藏标题行）
-  hideDefaultHeader:{
+  hideDefaultHeader: {
     type: Boolean,
     default: true
   },
@@ -450,7 +450,7 @@ const loadData = async (page = currentPage.value) => {
       }
     }else {
       // card 模式下的分页参数处理
-      params = { pageNum: page, pageSize: itemsPerPage.value}
+      params = { pageNum: page, pageSize: itemsPerPage.value }
     }
 
     const result = await props.loadDataApi(params)

@@ -9,7 +9,7 @@ import App from './App.vue'
 // 导入路由
 import router from './router'
 // 导入 pinia
-import {createPinia} from 'pinia'
+import { createPinia } from 'pinia'
 // 导入持久化插件
 import persist from 'pinia-plugin-persistedstate'
 

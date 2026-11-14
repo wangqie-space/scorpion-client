@@ -53,7 +53,7 @@ import { useConfigStore } from '@/store/config'
 // ============================================================
 // 数据
 // ============================================================
-const {mdAndUp, lgAndUp} = useDisplay()
+const { mdAndUp, lgAndUp } = useDisplay()
 
 const configStore = useConfigStore()
 
@@ -97,7 +97,7 @@ const tocSpaceStyle = computed(() => {
 // 轮播图显示条件：首页 + 大屏 + 轮播图数量限制（>0）
 const showCarousel = computed(() => route.path === '/' && mdAndUp.value && configStore.getCarouselLimit)
 
-// console.log('route.path',route.path)
+// console.log('route.path', route.path)
 </script>
 
 <style scoped lang="scss">

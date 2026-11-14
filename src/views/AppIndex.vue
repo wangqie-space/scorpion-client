@@ -29,7 +29,7 @@
                   @load="loadMoreArticles"
               >
                 <AppArticleItem v-for="(item,index) in articleList" :key="item.id"
-                    :class="{'mt-5':(index !== 0)}"
+                    :class="{ 'mt-5':(index !== 0) }"
                     :id="item.id"
                     :title="item.title"
                     :cateName="item.cateName"
@@ -63,7 +63,7 @@
               <AppArticleItem
                   v-for="(item, index) in articleList"
                   :key="item.id"
-                  :class="{'mt-5': (index !== 0)}"
+                  :class="{ 'mt-5': (index !== 0) }"
                   :id="item.id"
                   :title="item.title"
                   :cateName="item.cateName"
@@ -121,7 +121,7 @@ import { usePageSkeletonReporter } from '@/composables/usePageSkeleton'
 // ============================================================
 const configStore = useConfigStore()
 
-const {smAndUp, mobile} = useDisplay()
+const { smAndUp, mobile } = useDisplay()
 
 // 空状态字号缩放（移动端 0.8）
 const scale = useDialogFontScale()
@@ -163,13 +163,13 @@ const total = ref(null)
 
 // 搜索相关
 const searchData = ref({
-      keyword:'',
+      keyword: '',
       categoryId: null,
       tagId: null
 })
 
 const params = ref({
-    pageNum :1,
+    pageNum: 1,
 })
 
 // 滚动加载状态

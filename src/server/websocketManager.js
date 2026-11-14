@@ -287,7 +287,7 @@ class WebSocketManager {
       return
     }
     // 提示用户重新登录
-    emitter.emit('loginDialogVisible',true)
+    emitter.emit('loginDialogVisible', true)
     // 提示信息
     window.$snackbar?.error('请重新登录')
     router.replace('/')

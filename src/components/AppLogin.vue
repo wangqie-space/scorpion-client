@@ -104,7 +104,7 @@
                                     v-for="(item, index) in chats" :key="item.id"
                                     :color="item.color ? item.color : ''"
                                     :to="item.to"
-                                    :class="{'ml-8':(index != 0)}"
+                                    :class="{ 'ml-8':(index != 0) }"
                                     >
                                     <v-icon>{{ item.icon }}</v-icon>
                                     </v-btn>
@@ -349,7 +349,7 @@ const handleIconSize = computed(() => (display.mobile.value ? 54 : 70))
 // ============================================================
 // 全局总线
 // ============================================================
-emitter.on('loginDialogVisible',param => {
+emitter.on('loginDialogVisible', param => {
     // 登录功能已关闭：统一兜底不弹（各 emit 点分散在收藏/评论/强退等处，弹了也没有登录入口可引导）
     if(param === true && !configStore.getUserLoginEnabled()) return
     if(dialogVisible.value && param === true) return
@@ -374,18 +374,18 @@ const { visible: loginShowPassword, toggle: toggleLoginPwd } = usePasswordVisibi
 const loginTerm = ref(false)
 
 const chats = reactive([
-    {id:'001',icon:'mdi-qqchat',color:'info',to:''},
-    {id:'002',icon:'mdi-wechat',color:'success',to:''},
-    {id:'001',icon:'mdi-github',color:'on-primary',to:''},
+    { id: '001', icon: 'mdi-qqchat', color: 'info', to: '' },
+    { id: '002', icon: 'mdi-wechat', color: 'success', to: '' },
+    { id: '001', icon: 'mdi-github', color: 'on-primary', to: '' },
 ])
 
 // 获取表单 ref
 const loginFormRef = ref(null)
 const loading = ref(false)
 
-watch(step,()=>{
+watch(step, ()=>{
     if(step.value != 1){
-        Object.assign(loginModel,{username:'',password:''})
+        Object.assign(loginModel, { username: '', password: '' })
     }
 })
 
@@ -473,7 +473,7 @@ const handleLogin = async () => {
 
             userStore.setUser(res.data.userInfo)
 
-            Object.assign(loginModel,{username:'',password:''})
+            Object.assign(loginModel, { username: '', password: '' })
 
             dialogVisible.value = false
 

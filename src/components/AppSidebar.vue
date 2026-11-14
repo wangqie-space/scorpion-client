@@ -40,7 +40,7 @@
     <div v-if="!sidebarBooting" ref="hotRef" class="hot-section" :class="{ 'is-fixed': isHotFixed }" :style="isHotFixed ? hotFixedStyle : {}">
     <AppBlogBox title="热门文章">
         <v-list>
-            <v-list-item v-for="(item, index) in hotBlogs" :key="item.id"  :value="item.id" density=compact :to="{name:'detail',params:{id:item.id}}">
+            <v-list-item v-for="(item, index) in hotBlogs" :key="item.id"  :value="item.id" density=compact :to="{ name: 'detail', params: { id: item.id } }">
                 <template v-slot:prepend>
                     <span class="hot-rank">{{ index + 1 }}</span>
                 </template>
@@ -75,7 +75,7 @@
             v-for="(item, index) in latestBlogs"
             :key="item.id"
             :value="item.id"
-            :to="{name:'detail',params:{id:item.id}}"
+            :to="{ name: 'detail', params: { id: item.id } }"
             >
                 <template v-slot:prepend>
                     <v-img
@@ -138,7 +138,7 @@ const route = useRoute()
 // 按路由名判定，兼容 /DETAIL/:id 这类大小写写法（Vue Router 匹配不区分大小写）
 const isDetailPage = () => route.name === 'detail'
 
-const {triggerSearch} = useSearch()
+const { triggerSearch } = useSearch()
 
 // ============================================================
 // 公告相关（新增）
@@ -301,15 +301,15 @@ const articlesPending = ref(isDetailPage())
  */
 const selectedTagId = computed(() => route.query.type === 'tag' ? Number(route.query.param) : null)
 
-const onSearch = (type,param) => {
+const onSearch = (type, param) => {
     // alert(123)
-    // emitter.emit('search',{type,param})
+    // emitter.emit('search', { type, param })
     if(type === 'keyword'){
         if(!param.trim()){
             return
         }
     }
-    triggerSearch(type,param)
+    triggerSearch(type, param)
     keyword.value = ''
 }
 
@@ -319,7 +319,7 @@ const onSearch = (type,param) => {
 // 动态标题状态：详情页先按「相关文章」起手，确实没有时再翻成「最新发布」
 const titles = ref({
     articles: isDetailPage() ? '相关文章' : '最新发布',
-    tags:'文章标签'
+    tags: '文章标签'
 })
 
 const renderHotList = async() => {
@@ -412,7 +412,7 @@ onMounted(()=>{
       setTimeout(loadSecondary, 0)
     }
 
-    emitter.on('detail-data',handleDetailData)
+    emitter.on('detail-data', handleDetailData)
 })
 
 onUnmounted(() => {
@@ -428,7 +428,7 @@ onUnmounted(() => {
 // 上一个路由是否为详情页：按路由名追状态，避免 path 字面量漏判大小写写法
 let wasDetailPage = isDetailPage()
 
-watch(() => route.path,(newPath) => {
+watch(() => route.path, (newPath) => {
     const nowDetailPage = isDetailPage()
     // 上移只在整页刷新时算数；SPA 跳进详情页要立刻放开
     if(newPath !== '/') sidebarBooting.value = false

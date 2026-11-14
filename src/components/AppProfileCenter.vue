@@ -275,7 +275,7 @@ const postHeaders = [
   { title: '标题', key: 'title', align: 'start', width: '220px' },
   { title: '分类', key: 'cateName', width: '100px' },
   { title: '阅读量', key: 'viewCount', width: '80px' },
-  { title: '发布时间', key: 'createTime', width:'160px' }
+  { title: '发布时间', key: 'createTime', width: '160px' }
 ]
 const postList = ref([])
 const postLoading = ref(false)
@@ -285,7 +285,7 @@ const favoriteHeaders = [
   { title: '标题', key: 'title', align: 'start' },
   // { title: '作者', key: 'author' },
   // { title: '收藏时间', key: 'createdAt' },
-  { title: '操作', key: 'actions', sortable: false,align: 'end'  }
+  { title: '操作', key: 'actions', sortable: false, align: 'end'  }
 ]
 
 // ============================================================

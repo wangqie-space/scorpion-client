@@ -1,5 +1,5 @@
 <template>
-  <v-card :to="{name:'detail',params:{id}}">
+  <v-card :to="{ name: 'detail', params: { id } }">
         <v-list-item class="pa-0">
             <!-- ===== 封面 ===== -->
             <template v-slot:prepend>
@@ -99,7 +99,7 @@ const configStore = useConfigStore()
   // 添加更多文章
 ]) */
 
-const props = defineProps(['id','title','cateName','cover','description','createTime','viewCount', 'favoriteCount', 'commentCount', 'isTop'])
+const props = defineProps(['id', 'title', 'cateName', 'cover', 'description', 'createTime', 'viewCount', 'favoriteCount', 'commentCount', 'isTop'])
 
 const themeStore = useThemeStore()
 

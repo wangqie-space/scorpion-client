@@ -7,10 +7,10 @@ export function useWebSocket(role = 'user') {
   const initWebSocketListener = () => {
       const userStore = useUserStore()
     // 监听用户信息变化
-        watch(() => userStore.user, (newUser,oldUser) => {
-            console.log('用户信息发生变化:', newUser,oldUser)
+        watch(() => userStore.user, (newUser, oldUser) => {
+            console.log('用户信息发生变化:', newUser, oldUser)
             if (newUser?.id && !newUser._k) {
-                console.log(`检测到有效 userId，初始化 WebSocket (角色: ${role})`)
+                console.log(`检测到有效 userId，初始化 WebSocket (角色: ${role })`)
                websocketManager.init(newUser.id, role)
             }
         }, { deep: true, immediate: true })
