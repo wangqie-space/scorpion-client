@@ -50,7 +50,7 @@ const loadFeedback = async () => {
   try {
     // TODO: 调用接口获取数据
     feedbackList.value = [
-      { id: 1, title: '建议增加Python课程', content: '希望增加更多Python实战内容', status: '待处理', createdAt: '2024-01-15' }
+      { id: 1, title: '建议增加 Python 课程', content: '希望增加更多 Python 实战内容', status: '待处理', createdAt: '2024-01-15' }
     ]
   } finally {
     feedbackLoading.value = false

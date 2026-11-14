@@ -34,7 +34,7 @@ class WebSocketManager {
   // 初始化 WebSocket 连接
   init(userId, role = 'user') { // 用户端默认 role='user'
     if (!userId) {
-      console.warn('没有用户ID，无法初始化 WebSocket')
+      console.warn('没有用户 ID，无法初始化 WebSocket')
       return
     }
 
@@ -62,7 +62,7 @@ class WebSocketManager {
       this.socket = new WebSocket(wsUrl)
 
       this.socket.onopen = () => {
-        console.log(`WebSocket 连接成功，角色: ${role}，用户ID: ${userId}`)
+        console.log(`WebSocket 连接成功，角色: ${role}，用户 ID: ${userId}`)
         this.isConnecting = false
         this.reconnectAttempts = 0
       }

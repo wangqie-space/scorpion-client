@@ -406,7 +406,7 @@ const loginRules = {
             if (emailRegex.test(v)) return true
             if (phoneRegex.test(v)) return true
 
-            return '请输入正确的账号（4-20位字母/数字/下划线）、邮箱或手机号'
+            return '请输入正确的账号（4-20 位字母/数字/下划线）、邮箱或手机号'
         }
     ],
     password: [
@@ -516,7 +516,7 @@ const registerFormRef = ref(null)
 const registerRules = {
     username: [
         (v) => !!v || '请输入用户名',
-        (v) => /^[a-zA-Z0-9_]{4,20}$/.test(v) || '用户名必须是 4-20位 的字母、数字或下划线'
+        (v) => /^[a-zA-Z0-9_]{4,20}$/.test(v) || '用户名必须是 4-20 位的字母、数字或下划线'
     ],
     password: [
         (v) => !!v || '请输入密码',
