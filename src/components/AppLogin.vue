@@ -19,7 +19,7 @@
                             <v-container class="d-flex align-center">
                                 <h2>登录</h2>
                                 <span class="text-caption ml-auto">
-                                    没有账号?
+                                    没有账号？
                                     <a class="text-decoration-none" href="#" @click="switchToRegister">点击注册</a>
                                 </span>
                             </v-container>
@@ -119,7 +119,7 @@
                             <v-container class="d-flex align-center">
                                 <h2>注册</h2>
                                 <span class="text-caption ml-auto">
-                                    已有账号?
+                                    已有账号？
                                     <a class="text-decoration-none" href="#" @click="switchToLogin">点击登录</a>
                                 </span>
                             </v-container>
@@ -205,7 +205,7 @@
                             <v-container class="d-flex align-center">
                                 <h2>忘记密码</h2>
                                 <span class="text-caption ml-auto">
-                                    想起密码了?
+                                    想起密码了？
                                     <a class="text-decoration-none" href="#" @click="switchToLogin">返回登录</a>
                                 </span>
                             </v-container>

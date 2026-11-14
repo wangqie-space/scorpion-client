@@ -130,7 +130,7 @@ const sheetWidth = computed(() => {
 })
 
 // 根据屏幕宽度动态计算每行列数
-// xs: 1 列, sm: 2 列, md: 3 列, lg: 4 列, xl: 5 列, xxl: 6 列
+// xs: 1 列，sm: 2 列，md: 3 列，lg: 4 列，xl: 5 列，xxl: 6 列
 const cols = computed(() => {
   const bp = breakpointName.value
   if (bp === 'xs') return 12      // 1 列

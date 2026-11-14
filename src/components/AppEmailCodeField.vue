@@ -76,7 +76,7 @@ const props = defineProps({
         type: String,
         default: '请输入邮箱'
     },
-    // 验证码类型：register-注册, forgot-忘记密码
+    // 验证码类型：register-注册，forgot-忘记密码
     type: {
         type: String,
         default: 'register'
