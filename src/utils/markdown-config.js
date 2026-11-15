@@ -1,7 +1,7 @@
 // 全部动态导入：markdown-config 被 AppSidebar（首页）静态引用，
 // 若在顶层 import 编辑器组件会把编辑器 chunk 拖回首屏，这里全部改为按需加载
 
-export async function createMarkdownPreview(theme = 'github') {
+export async function createMarkdownPreview(theme = 'github', lineNumberEnabled = false) {
   // 基础预览组件 + 插件（与主题无关）
   const [
     { default: VMdPreview },
@@ -94,7 +94,12 @@ export async function createMarkdownPreview(theme = 'github') {
     preview.use(githubTheme, { Hljs: hljsWithVariables, codeHighlightExtensionMap: { vue: 'xml' } })
   }
 
+  preview.use(createCopyCodePlugin()).use(createHighlightLinesPlugin())
+
+  if (lineNumberEnabled) {
+    const { default: createLineNumbertPlugin } = await import('@kangc/v-md-editor/lib/plugins/line-number/index')
+    preview.use(createLineNumbertPlugin())
+  }
+
   return preview
-    .use(createCopyCodePlugin())
-    .use(createHighlightLinesPlugin())
 }

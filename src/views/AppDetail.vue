@@ -150,7 +150,7 @@ const loadMarkdown = async (force = false) => {
   if (!force && MarkdownPreviewComponent.value) return
   markdownReady.value = false
   try {
-    MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme())
+    MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme(), configStore.isCodeBlockLineNumberEnabled)
   } catch (e) {
     console.error('Markdown 加载失败', e)
     MarkdownPreviewComponent.value = null

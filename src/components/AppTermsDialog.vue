@@ -89,7 +89,7 @@ const loadMarkdown = async (force = false) => {
   try {
     // 组件已加载则复用，否则（或主题切换强制刷新）重新创建
     if (!MarkdownPreviewComponent.value || force) {
-      MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme())
+      MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme(), configStore.isCodeBlockLineNumberEnabled)
     }
     // 内容就绪后随机停留一段时间再展示正文
     const seconds = SKELETON_DELAY_SECONDS[Math.floor(Math.random() * SKELETON_DELAY_SECONDS.length)]

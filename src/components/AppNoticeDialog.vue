@@ -80,7 +80,7 @@ const mdTheme = computed(() => configStore.getArticleTheme())
 // ============================================================
 const MarkdownPreview = computed(() => {
   const currentThem = configStore.getArticleTheme()
-  return defineAsyncComponent(() => createMarkdownPreview(currentThem))
+  return defineAsyncComponent(() => createMarkdownPreview(currentThem, configStore.isCodeBlockLineNumberEnabled))
 })
 
 // ============================================================
