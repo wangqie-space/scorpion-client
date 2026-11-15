@@ -60,22 +60,11 @@ html, body {
 ::-webkit-scrollbar-thumb {
   --thumb-paint: color-mix(in srgb, var(--scrollbar-thumb-color, #999) 45%, transparent);
   border-radius: 999px;
-  // 滑块随内容动态伸缩，但最长不超过视口的 40%（背景层截短：Chrome 不支持 thumb 的 max-length）
+  // 滑块长度由「视口/内容」比例决定，与滚动位置天然同步；任何 background-size 截短都会让两端对不上
   background-image: linear-gradient(var(--thumb-paint), var(--thumb-paint));
-  background-repeat: no-repeat;
 
   &:hover {
     --thumb-paint: color-mix(in srgb, var(--scrollbar-thumb-color, #999) 75%, transparent);
-  }
-
-  // 纵向：最长 40vh
-  &:vertical {
-    background-size: 100% 40vh;
-  }
-
-  // 横向：最长 20vw（代码块只溢出几十 px 时，原生 thumb 会几乎占满整条轨道）
-  &:horizontal {
-    background-size: 20vw 100%;
   }
 }
 
