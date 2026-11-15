@@ -1,12 +1,7 @@
 <template>
   <!-- ===== 数据表格 ===== -->
   <v-sheet class="pa-6">
-    <v-data-table
-      :headers="feedbackHeaders"
-      :items="feedbackList"
-      :loading="feedbackLoading"
-      hover
-    >
+    <v-data-table :headers="feedbackHeaders" :items="feedbackList" :loading="feedbackLoading" hover>
       <template v-slot:item.status="{ item }">
         <v-chip :color="getStatusColor(item.status)" size="small">
           {{ item.status }}
@@ -50,7 +45,13 @@ const loadFeedback = async () => {
   try {
     // TODO: 调用接口获取数据
     feedbackList.value = [
-      { id: 1, title: '建议增加 Python 课程', content: '希望增加更多 Python 实战内容', status: '待处理', createdAt: '2024-01-15' }
+      {
+        id: 1,
+        title: '建议增加 Python 课程',
+        content: '希望增加更多 Python 实战内容',
+        status: '待处理',
+        createdAt: '2024-01-15'
+      }
     ]
   } finally {
     feedbackLoading.value = false
@@ -65,10 +66,10 @@ onMounted(loadFeedback)
 // ============================================================
 const getStatusColor = (status) => {
   const colors = {
-    '待处理': 'warning',
-    '处理中': 'info',
-    '已解决': 'success',
-    '已关闭': 'grey'
+    待处理: 'warning',
+    处理中: 'info',
+    已解决: 'success',
+    已关闭: 'grey'
   }
   return colors[status] || 'default'
 }

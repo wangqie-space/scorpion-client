@@ -1,11 +1,7 @@
 <template>
   <!-- ===== 应用标题/Logo ===== -->
   <v-app-bar-title>
-    <router-link
-      to="/"
-      @click="handleLogoClick"
-      style="color: inherit; text-decoration: none;"
-    >
+    <router-link to="/" @click="handleLogoClick" style="color: inherit; text-decoration: none">
       {{ appTitle }}
     </router-link>
   </v-app-bar-title>
@@ -14,17 +10,9 @@
   <div class="d-flex ml-auto align-center">
     <!-- 移动端用户区域 -->
     <div v-if="isLoggedIn">
-      <v-menu
-        location="bottom"
-        offset-y
-        transition="slide-y-transition"
-      >
+      <v-menu location="bottom" offset-y transition="slide-y-transition">
         <template v-slot:activator="{ props }">
-          <div
-            v-bind="props"
-            class="user-info-wrapper cursor-pointer d-flex align-center"
-            style="cursor: pointer;"
-          >
+          <div v-bind="props" class="user-info-wrapper cursor-pointer d-flex align-center" style="cursor: pointer">
             <v-avatar size="28" color="white">
               <v-icon color="primary" v-if="!userAvatar">mdi-account</v-icon>
               <v-img v-else :src="userAvatar" alt="avatar"></v-img>
@@ -63,45 +51,25 @@
     </v-btn>
 
     <!-- ===== 移动端主题切换按钮（图标按钮） ===== -->
-    <v-btn
-      size="small"
-      icon
-      @click="handleToggleTheme"
-      class="app-icon-btn"
-    >
+    <v-btn size="small" icon @click="handleToggleTheme" class="app-icon-btn">
       <v-icon>{{ themeStore.isDark ? 'mdi-white-balance-sunny' : 'mdi-weather-night' }}</v-icon>
     </v-btn>
 
     <!-- 移动端菜单按钮 -->
-    <v-btn
-      size="small"
-      icon
-      @click="drawer = !drawer"
-      class="ml-auto app-icon-btn"
-    >
+    <v-btn size="small" icon @click="drawer = !drawer" class="ml-auto app-icon-btn">
       <v-icon>mdi-menu</v-icon>
     </v-btn>
   </div>
 
   <!-- ===== 移动端抽屉菜单（Teleport 到父级 .mobile-drawer-portal 以脱离 v-app-bar DOM 层级） ===== -->
   <Teleport to=".mobile-drawer-portal">
-    <v-navigation-drawer
-      v-model="drawer"
-      temporary
-      location="left"
-    >
+    <v-navigation-drawer v-model="drawer" temporary location="left">
       <v-list nav density="compact" color="primary" open-strategy="single">
         <template v-for="item in categories" :key="item.id">
           <!-- 有子菜单的项 -->
-          <v-list-group
-            v-if="hasChildren(item)"
-            :value="item.id"
-          >
+          <v-list-group v-if="hasChildren(item)" :value="item.id">
             <template v-slot:activator="{ props }">
-              <v-list-item
-                v-bind="props"
-                class="nav-parent-group"
-              >
+              <v-list-item v-bind="props" class="nav-parent-group">
                 <template v-slot:title>
                   <span class="nav-parent-text" @click.stop="handleNavClick('cate', item.id)">{{ item.name }}</span>
                 </template>
@@ -112,33 +80,23 @@
               v-for="child in item.children"
               :key="child.id"
               :value="child.id"
-              @click="handleNavClick('cate',child.id)"
+              @click="handleNavClick('cate', child.id)"
             >
               <v-list-item-title>{{ child.name }}</v-list-item-title>
             </v-list-item>
           </v-list-group>
 
           <!-- 没有子菜单的项 -->
-          <v-list-item
-            v-else
-            :title="item.name"
-            @click="handleNavClick('cate',item.id)"
-          ></v-list-item>
+          <v-list-item v-else :title="item.name" @click="handleNavClick('cate', item.id)"></v-list-item>
         </template>
 
         <!-- ===== 移动端添加友链和关于按钮 ===== -->
 
-        <v-list-item
-          v-if="configStore.getFriendLinkEnabled()"
-          @click="handleNavClick('friendLink')"
-        >
+        <v-list-item v-if="configStore.getFriendLinkEnabled()" @click="handleNavClick('friendLink')">
           <v-list-item-title>友链</v-list-item-title>
         </v-list-item>
 
-        <v-list-item
-          v-if="configStore.getAboutEnabled()"
-          @click="handleNavClick('about')"
-        >
+        <v-list-item v-if="configStore.getAboutEnabled()" @click="handleNavClick('about')">
           <v-list-item-title>关于</v-list-item-title>
         </v-list-item>
       </v-list>

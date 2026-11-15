@@ -30,7 +30,7 @@ const PUNCTUATION_CLASS = {
   '[': 'hljs-bracket',
   ']': 'hljs-bracket',
   '(': 'hljs-paren',
-  ')': 'hljs-paren',
+  ')': 'hljs-paren'
 }
 // ② 裸标识符：字母/下划线/美元符开头，后接字母数字下划线美元符。
 // 只对 JS 系语言补 —— 其它语言的裸文本语义完全不同（CSS 里 flex、hidden 是属性值，
@@ -168,7 +168,11 @@ function markCssRoles(doc, language) {
           // 光看开头不行：前面若有注释或别的残留文本，@ 就不在开头了。
           // 顺便剥掉可能残留的 // 注释再判。
           const preludeTail =
-            prelude.replace(/\/\/[^\n]*/g, '').split('\n').filter((l) => l.trim()).pop() || ''
+            prelude
+              .replace(/\/\/[^\n]*/g, '')
+              .split('\n')
+              .filter((l) => l.trim())
+              .pop() || ''
           blockStack.push(preludeTail.trim().startsWith('@'))
           prelude = ''
           afterColon = false
@@ -250,7 +254,9 @@ function markCssRoles(doc, language) {
         const role = isClassSelector
           ? 'hljs-css-selector'
           : isPseudo
-            ? (VUE_PSEUDO.has(token) ? 'hljs-css-selector' : 'hljs-css-pseudo')
+            ? VUE_PSEUDO.has(token)
+              ? 'hljs-css-selector'
+              : 'hljs-css-pseudo'
             : afterColon
               ? 'hljs-css-value'
               : 'hljs-css-prop'

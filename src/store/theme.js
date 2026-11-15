@@ -10,19 +10,18 @@ const getConfigHash = () => {
   // 简单的哈希
   let hash = 0
   for (let i = 0; i < configStr.length; i++) {
-    hash = ((hash << 5) - hash) + configStr.charCodeAt(i)
+    hash = (hash << 5) - hash + configStr.charCodeAt(i)
     hash |= 0
   }
   return hash.toString()
 }
 
 export const useThemeStore = defineStore('theme', {
-
   // ============================================================
   // 数据
   // ============================================================
   state: () => ({
-    configHash: getConfigHash(),  // 存储配置哈希
+    configHash: getConfigHash(), // 存储配置哈希
     currentTheme: themeConfig.defaultTheme
   }),
 
@@ -150,7 +149,7 @@ export const useThemeStore = defineStore('theme', {
         this.currentTheme = themeConfig.defaultTheme
       }
 
-        // 验证主题有效性
+      // 验证主题有效性
       if (!this.isValidTheme(vuetifyTheme, this.currentTheme)) {
         console.warn(`主题 "${this.currentTheme}" 不存在，回退到默认主题`)
         this.currentTheme = themeConfig.defaultTheme

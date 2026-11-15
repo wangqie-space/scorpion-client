@@ -13,7 +13,7 @@ class WebSocketManager {
     this.reconnectInterval = 5000
     this.reconnectTimer = null
     this.isConnecting = false
-    this.isManualClose = false  // 是否手动关闭
+    this.isManualClose = false // 是否手动关闭
     this.hasLoggedFailOnce = false // 是否已提示过一次连接失败，避免刷屏
   }
 
@@ -32,7 +32,8 @@ class WebSocketManager {
   }
 
   // 初始化 WebSocket 连接
-  init(userId, role = 'user') { // 用户端默认 role='user'
+  init(userId, role = 'user') {
+    // 用户端默认 role='user'
     if (!userId) {
       console.warn('没有用户 ID，无法初始化 WebSocket')
       return
@@ -79,7 +80,7 @@ class WebSocketManager {
 
         // 只在应该重连且不是手动关闭才重连
         if (this.shouldReconnectOnClose(event.code) && !this.isManualClose) {
-            this.handleReconnect(userId, role)
+          this.handleReconnect(userId, role)
         }
       }
 
@@ -91,13 +92,12 @@ class WebSocketManager {
         }
         this.isConnecting = false
       }
-
     } catch (error) {
       console.error('创建 WebSocket 失败:', error)
       this.isConnecting = false
     }
   }
-    // 判断是否应该重连
+  // 判断是否应该重连
   shouldReconnectOnClose(code) {
     // 正常关闭，不重连
     if (code === 1000) return false
@@ -117,7 +117,9 @@ class WebSocketManager {
   handleReconnect(userId, role) {
     if (this.reconnectAttempts < this.maxReconnectAttempts) {
       this.reconnectAttempts++
-      console.log(`后台服务不可用，自动重连中（第${this.reconnectAttempts}/${this.maxReconnectAttempts}次），${this.reconnectInterval / 1000}s 后重试`)
+      console.log(
+        `后台服务不可用，自动重连中（第${this.reconnectAttempts}/${this.maxReconnectAttempts}次），${this.reconnectInterval / 1000}s 后重试`
+      )
       this.clearReconnectTimer()
       this.reconnectTimer = setTimeout(() => {
         this.init(userId, role)
@@ -130,13 +132,12 @@ class WebSocketManager {
   // 处理接收到的消息
   handleMessage(messageData) {
     try {
-
       // 1. 处理纯文本消息（定时任务结果等）
       if (typeof messageData === 'string' && !messageData.startsWith('{')) {
         // 定时任务结果消息，直接显示
-        window.$snackbar?.success(messageData )
+        window.$snackbar?.success(messageData)
         return
-    }
+      }
 
       // 2. 解析 JSON 数据
       const data = JSON.parse(messageData)
@@ -150,24 +151,23 @@ class WebSocketManager {
 
       // 4. 处理对象格式消息（通知、在线用户列表等）
       this.handleObjectMessage(data)
-
     } catch (error) {
       console.error('解析 WebSocket 消息失败:', error)
     }
   }
 
   // 处理数组格式消息
-  handleArrayMessage(arr){
+  handleArrayMessage(arr) {
     const messageType = arr[0]
 
     switch (messageType) {
-      case 'comment':  // 评论消息
+      case 'comment': // 评论消息
         break
 
-      case 'task':  // 任务消息
+      case 'task': // 任务消息
         break
 
-      case 'system':  // 系统消息
+      case 'system': // 系统消息
         break
 
       default:
@@ -181,34 +181,34 @@ class WebSocketManager {
 
   // 处理对象格式消息
   handleObjectMessage(data) {
-      switch (data.type) {
-        case 'force_logout':
-          this.showForceLogoutDialog(data.title, data.message)
-          break
-        case 'password_changed':
-          this.showPasswordChangedDialog(data.title, data.message)
-          break
-        case 'account_disabled':
-          this.showAccountDisabledDialog(data.title, data.message)
-          break
-        case 'session_expired':
-          this.showSessionExpiredDialog(data.title, data.message)
-          break
-        default:
-          // 普通任务结果消息
-          if (data.message) {
-            window.$snackbar?.success(data.message)
-            return
-          }
-          console.warn('未知的消息类型:', data.type)
-      }
+    switch (data.type) {
+      case 'force_logout':
+        this.showForceLogoutDialog(data.title, data.message)
+        break
+      case 'password_changed':
+        this.showPasswordChangedDialog(data.title, data.message)
+        break
+      case 'account_disabled':
+        this.showAccountDisabledDialog(data.title, data.message)
+        break
+      case 'session_expired':
+        this.showSessionExpiredDialog(data.title, data.message)
+        break
+      default:
+        // 普通任务结果消息
+        if (data.message) {
+          window.$snackbar?.success(data.message)
+          return
+        }
+        console.warn('未知的消息类型:', data.type)
+    }
   }
 
   // 显示强制退出对话框
   showForceLogoutDialog(title, message) {
     const userStore = useUserStore()
     if (userStore.user) {
-        userStore.user._k = true
+      userStore.user._k = true
     }
     StealthStorage.set('force_logout_pending', 'true')
     window.$dialog.alert({
@@ -276,7 +276,7 @@ class WebSocketManager {
       // 接口失败也要清本地登录态，否则强制退出会卡在已登录状态
       console.error('强制退出接口调用失败:', error)
     }
-    console.log("==================== 统一的退出和跳转 ====================")
+    console.log('==================== 统一的退出和跳转 ====================')
     this.close()
     const userStore = useUserStore()
     // 清空用户所有数据

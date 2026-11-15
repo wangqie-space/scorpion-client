@@ -1,5 +1,8 @@
 <template>
-  <v-sheet class="content-list pa-6" :style="{ '--content-list-scale': handleFontScale, '--empty-state-scale': handleFontScale }">
+  <v-sheet
+    class="content-list pa-6"
+    :style="{ '--content-list-scale': handleFontScale, '--empty-state-scale': handleFontScale }"
+  >
     <!-- 搜索框区域：只在非加载状态、启用搜索且有数据时显示 -->
     <div v-if="!loading && enableSearch && items.length > 0" class="d-flex justify-center mb-4">
       <v-text-field
@@ -29,7 +32,7 @@
       </div>
 
       <!-- 有数据时显示表格 -->
-       <!-- 分页方式： -->
+      <!-- 分页方式： -->
       <!-- hide-default-footer = true  使用 Vuetify 默认分页（一次性加载所有数据） -->
       <!-- hide-default-footer = false  使用自定义分页（后端分页，按需加载） -->
       <v-data-table
@@ -40,11 +43,7 @@
         :hide-default-footer="hideDefaultFooter"
         hover
       >
-        <template
-          v-for="header in tableHeaders"
-          :key="header.key"
-          #[`item.${header.key}`]="{ item }"
-        >
+        <template v-for="header in tableHeaders" :key="header.key" #[`item.${header.key}`]="{ item }">
           <slot :name="`column-${header.key}`" :item="item">
             <span>{{ item[header.key] }}</span>
           </slot>
@@ -72,21 +71,20 @@
         />
       </slot>
 
-        <!-- 自定义分页组件 -->
-        <div v-if="hideDefaultFooter && filteredItems.length > 0" class="d-flex justify-center mt-4">
-          <v-pagination
-            v-show="paginationVisible"
-            v-model="currentPage"
-            :length="totalPages"
-            :total-visible="display.mobile.value ? 5 : 7"
-            @update:model-value="handlePageChange"
-          />
-        </div>
+      <!-- 自定义分页组件 -->
+      <div v-if="hideDefaultFooter && filteredItems.length > 0" class="d-flex justify-center mt-4">
+        <v-pagination
+          v-show="paginationVisible"
+          v-model="currentPage"
+          :length="totalPages"
+          :total-visible="display.mobile.value ? 5 : 7"
+          @update:model-value="handlePageChange"
+        />
+      </div>
     </div>
 
     <!-- ===== Grid 模式（虚拟滚动表格）===== -->
     <div v-if="contentType === 'grid'" class="grid-container">
-
       <!-- 数据加载之前，使用 loading -->
       <div v-if="loading" class="d-flex flex-column justify-center align-center py-8">
         <v-progress-circular indeterminate color="primary" :size="display.mobile.value ? 32 : 40" />
@@ -104,11 +102,7 @@
         hide-default-footer
       >
         <!-- 动态遍历所有列，使用具名插槽 -->
-        <template
-          v-for="header in tableHeaders"
-          :key="header.key"
-          #[`item.${header.key}`]="{ item }"
-        >
+        <template v-for="header in tableHeaders" :key="header.key" #[`item.${header.key}`]="{ item }">
           <!-- 使用插槽：命名规则为 `column-{key}` -->
           <slot :name="`column-${header.key}`" :item="item">
             <!-- 默认显示（如果没有提供插槽） -->
@@ -131,18 +125,17 @@
 
       <!-- 无数据且不在加载中时显示空状态 -->
       <slot v-else name="empty" :searchKeyword="searchKeyword">
-      <v-empty-state
-        :headline="searchKeyword ? '未找到相关内容' : emptyHeadline"
-        :text="searchKeyword ? `没有找到包含“${searchKeyword}”的内容` : emptyText"
-        :icon="searchKeyword ? 'mdi-magnify-remove-outline' : emptyIcon"
-        class="custom-empty-state"
-      />
-    </slot>
+        <v-empty-state
+          :headline="searchKeyword ? '未找到相关内容' : emptyHeadline"
+          :text="searchKeyword ? `没有找到包含“${searchKeyword}”的内容` : emptyText"
+          :icon="searchKeyword ? 'mdi-magnify-remove-outline' : emptyIcon"
+          class="custom-empty-state"
+        />
+      </slot>
     </div>
 
-     <!-- ===== Card 模式（卡片列表布局）===== -->
+    <!-- ===== Card 模式（卡片列表布局）===== -->
     <div v-else-if="contentType === 'card'" class="content-card-list">
-
       <!-- 数据加载之前，使用 loading -->
       <div v-if="loading" class="d-flex flex-column justify-center align-center py-8">
         <v-progress-circular indeterminate color="primary" :size="display.mobile.value ? 32 : 40" />
@@ -151,12 +144,7 @@
 
       <!-- 有数据时显示列表 -->
       <v-list v-else-if="filteredItems.length > 0">
-        <v-list-item
-          v-for="item in filteredItems"
-          :key="getItemId(item)"
-          lines="two"
-          class="content-item"
-        >
+        <v-list-item v-for="item in filteredItems" :key="getItemId(item)" lines="two" class="content-item">
           <!-- 前置图标插槽 -->
           <template #prepend>
             <slot name="card-prepend" :item="item">
@@ -175,9 +163,7 @@
 
           <!-- 副标题插槽 -->
           <template #subtitle>
-            <slot name="card-subtitle" :item="item">
-              发布于 {{ item.createTime }}
-            </slot>
+            <slot name="card-subtitle" :item="item"> 发布于 {{ item.createTime }} </slot>
           </template>
 
           <!-- 后置操作插槽 -->
@@ -234,17 +220,8 @@
 
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn variant="text" @click="cancelDelete" :disabled="deleteConfirmLoading">
-            取消
-          </v-btn>
-          <v-btn
-            color="error"
-            variant="flat"
-            :loading="deleteConfirmLoading"
-            @click="confirmDelete"
-          >
-            确认删除
-          </v-btn>
+          <v-btn variant="text" @click="cancelDelete" :disabled="deleteConfirmLoading"> 取消 </v-btn>
+          <v-btn color="error" variant="flat" :loading="deleteConfirmLoading" @click="confirmDelete"> 确认删除 </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -391,12 +368,12 @@ const deleteTarget = ref(null) // 待确认删除的条目
 // 计算属性
 // ============================================================
 // 计算每页显示数量
-const itemsPerPage  = computed(() => {
+const itemsPerPage = computed(() => {
   if (props.pageSize !== null) return props.pageSize
   if (props.contentType === 'table') {
-      // table 模式每页大小处理
-      return props.hideDefaultFooter ? 10 : 9999
-  }else if (props.contentType === 'card') {
+    // table 模式每页大小处理
+    return props.hideDefaultFooter ? 10 : 9999
+  } else if (props.contentType === 'card') {
     // card 模式每页大小处理
     return props.pagination ? 10 : 9999
   }
@@ -408,8 +385,8 @@ const totalPages = computed(() => {
 })
 
 // pagination 可见性
-const paginationVisible = computed(()=>{
-  return  Math.ceil(total.value / itemsPerPage.value) > 1
+const paginationVisible = computed(() => {
+  return Math.ceil(total.value / itemsPerPage.value) > 1
 })
 
 // 计算属性
@@ -418,8 +395,8 @@ const filteredItems = computed(() => {
     return items.value
   }
   const keyword = searchKeyword.value.trim().toLowerCase()
-  return items.value.filter(item => {
-    return props.searchFields.some(field => {
+  return items.value.filter((item) => {
+    return props.searchFields.some((field) => {
       const value = item[field]
       return value && String(value).toLowerCase().includes(keyword)
     })
@@ -448,7 +425,7 @@ const loadData = async (page = currentPage.value) => {
         // 默认分页：一次性加载所有数据
         params = { pageNum: 1, pageSize: 9999 }
       }
-    }else {
+    } else {
       // card 模式下的分页参数处理
       params = { pageNum: page, pageSize: itemsPerPage.value }
     }
@@ -490,14 +467,14 @@ const doDelete = async (item) => {
   try {
     await props.deleteApi(itemId)
     // 从列表中移除
-    items.value = items.value.filter(i => props.getItemId(i) !== itemId)
+    items.value = items.value.filter((i) => props.getItemId(i) !== itemId)
     total.value = Math.max(0, total.value - 1)
     window.$snackbar?.success('删除成功')
   } catch (error) {
     console.error('删除失败:', error)
     window.$snackbar?.error('删除失败，请重试')
   } finally {
-    deletingIds.value = deletingIds.value.filter(id => id !== itemId)
+    deletingIds.value = deletingIds.value.filter((id) => id !== itemId)
   }
 }
 
@@ -511,7 +488,7 @@ const isDeleting = (item) => {
   return deletingIds.value.includes(props.getItemId(item))
 }
 
-const deleteConfirmLoading = computed(() => deleteTarget.value ? isDeleting(deleteTarget.value) : false)
+const deleteConfirmLoading = computed(() => (deleteTarget.value ? isDeleting(deleteTarget.value) : false))
 
 const cancelDelete = () => {
   if (deleteConfirmLoading.value) return
@@ -556,10 +533,13 @@ watch(searchKeyword, () => {
 })
 
 // 监听
-watch(() => props.enableSearch, () => {
-  // 搜索功能开关变化时重置搜索关键词
-  searchKeyword.value = ''
-})
+watch(
+  () => props.enableSearch,
+  () => {
+    // 搜索功能开关变化时重置搜索关键词
+    searchKeyword.value = ''
+  }
+)
 
 // ============================================================
 // 生命周期
@@ -674,5 +654,4 @@ defineExpose({
 .delete-dialog-card :deep(.v-btn) {
   --v-btn-size: calc(0.875rem * var(--dialog-scale)) !important;
 }
-
 </style>

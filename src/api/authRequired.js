@@ -9,12 +9,12 @@ export const AUTH_REQUIRED_PATHS = [
   '/user/updateUserDetailInfo',
   '/user/cancel',
   '/user/changePassword',
-  '/user/favorites/',         // GET 收藏列表 + DELETE 取消收藏（带子路径）
-  '/user/favorite/toggle/',   // POST 切换收藏
-  '/user/comments/',          // GET 我的评论列表
-  '/user/userComment/',       // DELETE 删除评论
-  '/user/msg/comment/reply',  // POST 发表评论/回复
-  '/user/msg/comment/byId/',  // DELETE 按 id 删评论
+  '/user/favorites/', // GET 收藏列表 + DELETE 取消收藏（带子路径）
+  '/user/favorite/toggle/', // POST 切换收藏
+  '/user/comments/', // GET 我的评论列表
+  '/user/userComment/', // DELETE 删除评论
+  '/user/msg/comment/reply', // POST 发表评论/回复
+  '/user/msg/comment/byId/' // DELETE 按 id 删评论
 ]
 
 /**
@@ -23,7 +23,7 @@ export const AUTH_REQUIRED_PATHS = [
  * @returns {Boolean}
  */
 export const isAuthRequired = (url) => {
-  return AUTH_REQUIRED_PATHS.some(path => {
+  return AUTH_REQUIRED_PATHS.some((path) => {
     // 如果路径以 '/' 结尾，说明是前缀匹配
     if (path.endsWith('/')) {
       return url.startsWith(path)

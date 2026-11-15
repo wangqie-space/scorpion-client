@@ -12,7 +12,9 @@
         <v-btn icon="mdi-close" variant="text" class="app-icon-btn-lg" @click="handleClose" />
       </v-card-title>
       <v-card-subtitle>
-        <v-divider color="primary" opacity=".7" gradient><span class="text-caption" style="flex-shrink: 0;">推送于 {{ pushTime || '-' }}</span></v-divider>
+        <v-divider color="primary" opacity=".7" gradient
+          ><span class="text-caption" style="flex-shrink: 0">推送于 {{ pushTime || '-' }}</span></v-divider
+        >
       </v-card-subtitle>
 
       <!-- 内容：Markdown 渲染 -->
@@ -62,7 +64,7 @@ const props = defineProps({
   modelValue: { type: Boolean, default: false },
   title: { type: String, default: '公告消息' },
   content: { type: String, default: '' },
-  pushTime: { type: String, default: '' },
+  pushTime: { type: String, default: '' }
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -70,7 +72,7 @@ const emit = defineEmits(['update:modelValue'])
 // ============================================================
 // 响应式 max-width
 // ============================================================
-const dialogMaxWidth = computed(() => display.mobile.value ? '85%' : 600)
+const dialogMaxWidth = computed(() => (display.mobile.value ? '85%' : 600))
 
 // 当前 markdown 主题：标题色要跟着它走（vuepress 与 github 的正文色不同）
 const mdTheme = computed(() => configStore.getArticleTheme())
@@ -86,13 +88,22 @@ const MarkdownPreview = computed(() => {
 // ============================================================
 // v-model 双向同步
 // ============================================================
-watch(() => props.modelValue, (val) => { visible.value = val })
-watch(visible, (val) => { emit('update:modelValue', val) })
+watch(
+  () => props.modelValue,
+  (val) => {
+    visible.value = val
+  }
+)
+watch(visible, (val) => {
+  emit('update:modelValue', val)
+})
 
 // ============================================================
 // 事件处理
 // ============================================================
-const handleClose = () => { visible.value = false }
+const handleClose = () => {
+  visible.value = false
+}
 
 // 只给被点击的代码块按钮加对勾：先清掉其它按钮的 copied，实现排它效果
 const handleCopyClick = (e) => {
@@ -114,9 +125,9 @@ const handleCopyClick = (e) => {
 // 公告图片样式
 // ============================================================
 :deep(.v-md-editor-preview img) {
-    display: block !important;
-    width: 350px;
-    margin: auto !important;
+  display: block !important;
+  width: 350px;
+  margin: auto !important;
 }
 
 .detail-panel {
@@ -216,7 +227,11 @@ const handleCopyClick = (e) => {
 @media (max-width: 959.98px) {
   .detail-panel :deep(.github-markdown-body),
   .detail-panel :deep(.vuepress-markdown-body) {
-    p, li, blockquote, td, th {
+    p,
+    li,
+    blockquote,
+    td,
+    th {
       font-size: 14px !important;
     }
   }
@@ -237,7 +252,10 @@ const handleCopyClick = (e) => {
 .v-overlay__content:has(> .notice-dialog-card) {
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 11px 15px -7px rgba(0, 0, 0, .2), 0 24px 38px 3px rgba(0, 0, 0, .14), 0 9px 46px 8px rgba(0, 0, 0, .12);
+  box-shadow:
+    0 11px 15px -7px rgba(0, 0, 0, 0.2),
+    0 24px 38px 3px rgba(0, 0, 0, 0.14),
+    0 9px 46px 8px rgba(0, 0, 0, 0.12);
 
   > .notice-dialog-card {
     box-shadow: none;

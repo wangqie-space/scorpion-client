@@ -15,37 +15,37 @@ export const getCurrentNoticeListApi = () => http.get('/client/notice/current/li
  * @returns {SSEManager}
  */
 export const connectNoticeSSE = (onMessage, onError, onOpen) => {
-    // 获取 SSE 接口地址
-    const baseUrl = import.meta.env.VITE_API || ''
-    const sseUrl = `${baseUrl}/client/notice/sse`
+  // 获取 SSE 接口地址
+  const baseUrl = import.meta.env.VITE_API || ''
+  const sseUrl = `${baseUrl}/client/notice/sse`
 
-    return sseManager.connect(sseUrl, {
-        onMessage: (data) => {
-            // 收到公告，回调给业务层
-            if (onMessage) {
-                onMessage(data || '暂无公告')
-            }
-        },
-        onError: (error) => {
-            console.error('公告 SSE 连接异常:', error)
-            if (onError) {
-                onError(error)
-            }
-        },
-        onOpen: () => {
-            console.log('公告 SSE 连接已建立')
-            if (onOpen) {
-                onOpen()
-            }
-        }
-    })
+  return sseManager.connect(sseUrl, {
+    onMessage: (data) => {
+      // 收到公告，回调给业务层
+      if (onMessage) {
+        onMessage(data || '暂无公告')
+      }
+    },
+    onError: (error) => {
+      console.error('公告 SSE 连接异常:', error)
+      if (onError) {
+        onError(error)
+      }
+    },
+    onOpen: () => {
+      console.log('公告 SSE 连接已建立')
+      if (onOpen) {
+        onOpen()
+      }
+    }
+  })
 }
 
 /**
  * 断开公告 SSE 连接
  */
 export const disconnectNoticeSSE = () => {
-    sseManager.disconnect()
+  sseManager.disconnect()
 }
 
 /**
@@ -53,5 +53,5 @@ export const disconnectNoticeSSE = () => {
  * @returns {String}
  */
 export const getSSEStatus = () => {
-    return sseManager.getStatus()
+  return sseManager.getStatus()
 }

@@ -1,77 +1,82 @@
 <template>
   <v-card :to="{ name: 'detail', params: { id } }">
-        <v-list-item class="pa-0">
-            <!-- ===== 封面 ===== -->
-            <template v-slot:prepend>
-              <div class="cover-container">
-                <v-img
-                  :src="cover || coverRect"
-                  :lazy-src="coverRect"
-                  :alt="title"
-                  class="cover-image lazy-img"
-                  :width="display.xs.value ? 110 : display.smAndDown.value ? 150 : 235"
-                  :aspect-ratio="display.smAndDown.value ? undefined : 16/9"
-                  cover
-                />
+    <v-list-item class="pa-0">
+      <!-- ===== 封面 ===== -->
+      <template v-slot:prepend>
+        <div class="cover-container">
+          <v-img
+            :src="cover || coverRect"
+            :lazy-src="coverRect"
+            :alt="title"
+            class="cover-image lazy-img"
+            :width="display.xs.value ? 110 : display.smAndDown.value ? 150 : 235"
+            :aspect-ratio="display.smAndDown.value ? undefined : 16 / 9"
+            cover
+          />
 
-                <!-- 桌面端置顶徽章 -->
-                  <v-sheet :class="[
-                    'ribbon-window',
-                    themeStore.isDark ? 'bg-secondary-darken-1' : 'bg-secondary-lighten-1'
-                  ]" v-if="isTop === '1' && !display.smAndDown.value">
-                    <span>
-                        置顶
-                    </span>
-                  </v-sheet>
+          <!-- 桌面端置顶徽章 -->
+          <v-sheet
+            :class="['ribbon-window', themeStore.isDark ? 'bg-secondary-darken-1' : 'bg-secondary-lighten-1']"
+            v-if="isTop === '1' && !display.smAndDown.value"
+          >
+            <span> 置顶 </span>
+          </v-sheet>
 
-                  <!-- 移动端置顶图标按钮 -->
-                  <v-btn
-                    v-if="isTop === '1' && display.smAndDown.value"
-                    class="top-btn-mobile"
-                    variant="flat"
-                    color="primary"
-                    density="comfortable"
-                    icon="mdi-pin"
-                    size="x-small"
-                    rounded="sm"
-                  >
-                    <v-icon size="14">mdi-pin</v-icon>
-                  </v-btn>
-                </div>
-            </template>
-                <!-- ===== 右侧内容区域 ===== -->
-                <v-list-item-title class="title-category">
-                  <h4 class="ma-0 title" :class="display.sm.value ? 'truncate-single' : 'truncate-multi'">{{ title }}</h4>
-                  <v-chip v-if="cateName && !display.xs.value" label density="comfortable" base-color="primary" size="small" class="category mr-2">
-                    {{ cateName }}
-                  </v-chip>
-                </v-list-item-title>
+          <!-- 移动端置顶图标按钮 -->
+          <v-btn
+            v-if="isTop === '1' && display.smAndDown.value"
+            class="top-btn-mobile"
+            variant="flat"
+            color="primary"
+            density="comfortable"
+            icon="mdi-pin"
+            size="x-small"
+            rounded="sm"
+          >
+            <v-icon size="14">mdi-pin</v-icon>
+          </v-btn>
+        </div>
+      </template>
+      <!-- ===== 右侧内容区域 ===== -->
+      <v-list-item-title class="title-category">
+        <h4 class="ma-0 title" :class="display.sm.value ? 'truncate-single' : 'truncate-multi'">{{ title }}</h4>
+        <v-chip
+          v-if="cateName && !display.xs.value"
+          label
+          density="comfortable"
+          base-color="primary"
+          size="small"
+          class="category mr-2"
+        >
+          {{ cateName }}
+        </v-chip>
+      </v-list-item-title>
 
-                <v-list-item-subtitle class="description d-none d-sm-block">
-                  <p class="ma-0 truncate-multi">{{ description }}</p>
-                </v-list-item-subtitle>
+      <v-list-item-subtitle class="description d-none d-sm-block">
+        <p class="ma-0 truncate-multi">{{ description }}</p>
+      </v-list-item-subtitle>
 
-                <v-list-item-subtitle class="metadata pb-1">
-                  <span class="d-inline-flex mr-3">
-                       <v-icon icon="mdi-clock-outline" size="small" class="mr-1"></v-icon>
-                    {{  createTime }}
-                  </span>
-                  <span v-if="configStore.getListViewEnabled()" class="d-inline-flex mr-3">
-                      <v-icon icon="mdi-eye" size="small" class="mr-1"></v-icon>
-                    {{ viewCount }}
-                  </span>
-                    <span v-if="configStore.getListFavoriteEnabled() && !display.xs.value" class="d-inline-flex mr-3">
-                    <v-icon icon="mdi-heart-outline" size="small" class="mr-1"></v-icon>
-                    {{ favoriteCount || 0 }}
-                  </span>
-                  <span v-if="configStore.getListCommentEnabled() && !display.xs.value" class="d-inline-flex mr-3">
-                    <v-icon icon="mdi-comment" size="small" class="mr-1"></v-icon>
-                    {{ commentCount || 0 }}
-                  </span>
-                </v-list-item-subtitle>
-        </v-list-item>
+      <v-list-item-subtitle class="metadata pb-1">
+        <span class="d-inline-flex mr-3">
+          <v-icon icon="mdi-clock-outline" size="small" class="mr-1"></v-icon>
+          {{ createTime }}
+        </span>
+        <span v-if="configStore.getListViewEnabled()" class="d-inline-flex mr-3">
+          <v-icon icon="mdi-eye" size="small" class="mr-1"></v-icon>
+          {{ viewCount }}
+        </span>
+        <span v-if="configStore.getListFavoriteEnabled() && !display.xs.value" class="d-inline-flex mr-3">
+          <v-icon icon="mdi-heart-outline" size="small" class="mr-1"></v-icon>
+          {{ favoriteCount || 0 }}
+        </span>
+        <span v-if="configStore.getListCommentEnabled() && !display.xs.value" class="d-inline-flex mr-3">
+          <v-icon icon="mdi-comment" size="small" class="mr-1"></v-icon>
+          {{ commentCount || 0 }}
+        </span>
+      </v-list-item-subtitle>
+    </v-list-item>
   </v-card>
-  </template>
+</template>
 
 <script setup>
 import { useConfigStore } from '@/store/config'
@@ -99,10 +104,20 @@ const configStore = useConfigStore()
   // 添加更多文章
 ]) */
 
-const props = defineProps(['id', 'title', 'cateName', 'cover', 'description', 'createTime', 'viewCount', 'favoriteCount', 'commentCount', 'isTop'])
+const props = defineProps([
+  'id',
+  'title',
+  'cateName',
+  'cover',
+  'description',
+  'createTime',
+  'viewCount',
+  'favoriteCount',
+  'commentCount',
+  'isTop'
+])
 
 const themeStore = useThemeStore()
-
 </script>
 
 <style scoped>
@@ -131,7 +146,7 @@ const themeStore = useThemeStore()
   /* color: #fff; */
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     right: 0;
     bottom: -4px;
@@ -150,7 +165,7 @@ const themeStore = useThemeStore()
   width: 24px;
   height: 24px;
   opacity: 0.9;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 
   &:active {
     opacity: 1;
@@ -159,23 +174,23 @@ const themeStore = useThemeStore()
 
 /* 可选：添加点击波纹效果（如果需要） */
 .top-btn-mobile::before {
-  background-color: rgba(255,255,255,0.3);
+  background-color: rgba(255, 255, 255, 0.3);
 }
 
 /* ============================================================
    卡片布局与元信息
    ============================================================ */
 .metadata {
-    padding-top: 8px;
-    /* 去 Vuetify .pb-1 的 4px：内容底要贴住盒底（= 封面底） */
-    padding-bottom: 0 !important;
-    margin-top: auto;
-    /* flex 行：行盒不再被本行 strut 降部占去 3.2px，图标/日期才能贴底对齐封面 */
-    display: flex;
-    align-items: center;
-    /* 不补偿图标字形自带的 2px 留白：压到 0 会让整行相对文字基线偏下（见 docs） */
-    /* 日期/阅读量等元信息强制单行，避免窄屏下折行 */
-    white-space: nowrap;
+  padding-top: 8px;
+  /* 去 Vuetify .pb-1 的 4px：内容底要贴住盒底（= 封面底） */
+  padding-bottom: 0 !important;
+  margin-top: auto;
+  /* flex 行：行盒不再被本行 strut 降部占去 3.2px，图标/日期才能贴底对齐封面 */
+  display: flex;
+  align-items: center;
+  /* 不补偿图标字形自带的 2px 留白：压到 0 会让整行相对文字基线偏下（见 docs） */
+  /* 日期/阅读量等元信息强制单行，避免窄屏下折行 */
+  white-space: nowrap;
 }
 
 :deep(.v-list-item__content) {
@@ -217,7 +232,6 @@ const themeStore = useThemeStore()
 /* pc 端-标题两行截断 */
 .v-list-item-title .truncate-multi,
 .v-list-item-subtitle .truncate-multi {
-
   display: -webkit-box;
   /* 用 normal 不用 wrap：wrap 要 Chrome 114 / Safari 17.4+，旧内核丢弃该声明后会继承
      .v-list-item-title 的 nowrap，标题塌成单行；详情页同样用 normal */

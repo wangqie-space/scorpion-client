@@ -1,83 +1,94 @@
 <template>
   <v-container :class="{ 'detail-xs': xs }">
-  <!-- ===== 骨架屏：加载中 ===== -->
-  <v-card v-if="showSkeleton" variant="flat">
-    <v-card-title>
-      <v-skeleton-loader type="heading" class="detail-skeleton-title" />
-    </v-card-title>
+    <!-- ===== 骨架屏：加载中 ===== -->
+    <v-card v-if="showSkeleton" variant="flat">
+      <v-card-title>
+        <v-skeleton-loader type="heading" class="detail-skeleton-title" />
+      </v-card-title>
 
-    <div class="detail-skeleton-content">
-      <v-skeleton-loader
-        v-for="n in skeletonLineGroups"
-        :key="n"
-        type="sentences"
-        class="detail-skeleton-lines"
+      <div class="detail-skeleton-content">
+        <v-skeleton-loader v-for="n in skeletonLineGroups" :key="n" type="sentences" class="detail-skeleton-lines" />
+      </div>
+    </v-card>
+
+    <!-- ===== 真实内容 ===== -->
+    <v-card v-else variant="flat">
+      <v-card-title>
+        <h1 class="detail-title-text">{{ article.title }}</h1>
+      </v-card-title>
+
+      <v-card-subtitle>
+        <v-divider color="primary" opacity=".7" gradient
+          ><span class="text-caption" style="flex-shrink: 0"
+            >发布于 {{ article.createTime || '-' }} · 浏览 {{ article.viewCount || 0 }}</span
+          ></v-divider
+        >
+      </v-card-subtitle>
+
+      <div class="markdown-content" @click="handleCopyClick">
+        <component
+          v-if="MarkdownPreviewComponent"
+          :is="MarkdownPreviewComponent"
+          :text="article.content"
+          ref="preview"
+          :class="themeStore.isDark ? 'user-dark' : 'user-light'"
+        />
+      </div>
+    </v-card>
+
+    <!-- ===== 移动端：相关标签 + 相关文章（复用 AppSidebar 逻辑） ===== -->
+    <AppMobileRelated v-if="isArticleLoaded && markdownReady" :tags="tags" :articles="cateArticles" />
+
+    <!-- ===== 底部操作栏 ===== -->
+    <div
+      v-if="(configStore.getUserLoginEnabled() || isLoggedIn) && isArticleLoaded && markdownReady"
+      class="mt-5 d-flex justify-center py-4"
+    >
+      <v-btn
+        variant="text"
+        :color="isFavorite ? 'red' : 'grey'"
+        @click="handleFavoriteToggle"
+        :loading="favoriteLoading"
+        class="detail-favorite-btn"
+        stacked
+      >
+        <v-icon size="15" class="mb-1">
+          {{ isFavorite ? 'mdi-heart-broken' : 'mdi-heart-outline' }}
+        </v-icon>
+        <div class="d-flex align-center">
+          <span>收藏</span>
+          <span v-if="configStore.getFavoriteCountEnabled() && article.favoriteCount > 0">
+            {{ article.favoriteCount }}
+          </span>
+        </div>
+      </v-btn>
+    </div>
+
+    <!-- ===== 新增：评论组件 ===== -->
+    <div
+      class="mt-5"
+      v-if="
+        isArticleLoaded &&
+        markdownReady &&
+        (configStore.getUserLoginEnabled() || isLoggedIn) &&
+        configStore.getArticleCommentEnabled() &&
+        article.isComment === '1'
+      "
+    >
+      <AppComment
+        :articleId="article.id"
+        :isComment="article.isComment"
+        :totalCount="article.commentCount"
+        @comment-deleted="handleCommentCountChange"
+        @comment-created="handleCommentCountChange"
       />
     </div>
-  </v-card>
 
-  <!-- ===== 真实内容 ===== -->
-  <v-card v-else variant="flat">
-    <v-card-title>
-      <h1 class="detail-title-text">{{ article.title }}</h1>
-    </v-card-title>
+    <!-- ===== TOC 文章目录 ===== -->
+    <AppArticleToc ref="tocRef" :preview="preview" />
 
-    <v-card-subtitle>
-      <v-divider color="primary" opacity=".7" gradient><span class="text-caption" style="flex-shrink: 0;">发布于 {{ article.createTime || '-' }} · 浏览 {{ article.viewCount || 0 }}</span></v-divider>
-    </v-card-subtitle>
-
-    <div class="markdown-content" @click="handleCopyClick">
-       <component
-        v-if="MarkdownPreviewComponent"
-        :is="MarkdownPreviewComponent"
-        :text="article.content"
-        ref="preview"
-        :class="themeStore.isDark?'user-dark':'user-light'"
-        />
-    </div>
-  </v-card>
-
-  <!-- ===== 移动端：相关标签 + 相关文章（复用 AppSidebar 逻辑） ===== -->
-  <AppMobileRelated v-if="isArticleLoaded && markdownReady" :tags="tags" :articles="cateArticles" />
-
-  <!-- ===== 底部操作栏 ===== -->
-  <div v-if="(configStore.getUserLoginEnabled() || isLoggedIn) && isArticleLoaded && markdownReady" class="mt-5 d-flex justify-center py-4">
-    <v-btn
-      variant="text"
-      :color="isFavorite ? 'red' : 'grey'"
-      @click="handleFavoriteToggle"
-      :loading="favoriteLoading"
-      class="detail-favorite-btn"
-      stacked
-    >
-      <v-icon size="15" class="mb-1">
-        {{ isFavorite ? 'mdi-heart-broken' : 'mdi-heart-outline' }}
-      </v-icon>
-      <div class="d-flex align-center">
-        <span>收藏</span>
-        <span v-if="configStore.getFavoriteCountEnabled() && article.favoriteCount > 0">
-          {{ article.favoriteCount }}
-        </span>
-      </div>
-    </v-btn>
-  </div>
-
-  <!-- ===== 新增：评论组件 ===== -->
-  <div class="mt-5" v-if="isArticleLoaded && markdownReady && (configStore.getUserLoginEnabled() || isLoggedIn) && configStore.getArticleCommentEnabled() && article.isComment === '1'">
-    <AppComment
-    :articleId="article.id"
-    :isComment="article.isComment"
-    :totalCount="article.commentCount"
-    @comment-deleted="handleCommentCountChange"
-    @comment-created="handleCommentCountChange"
-    />
-  </div>
-
-  <!-- ===== TOC 文章目录 ===== -->
-  <AppArticleToc ref="tocRef" :preview="preview" />
-
-  <!-- ===== 回到顶部 ===== -->
-  <AppBackToTop ref="backToTopRef" :hasToc="hasToc" />
+    <!-- ===== 回到顶部 ===== -->
+    <AppBackToTop ref="backToTopRef" :hasToc="hasToc" />
   </v-container>
 </template>
 
@@ -150,7 +161,10 @@ const loadMarkdown = async (force = false) => {
   if (!force && MarkdownPreviewComponent.value) return
   markdownReady.value = false
   try {
-    MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme(), configStore.isCodeBlockLineNumberEnabled)
+    MarkdownPreviewComponent.value = await createMarkdownPreview(
+      configStore.getArticleTheme(),
+      configStore.isCodeBlockLineNumberEnabled
+    )
   } catch (e) {
     console.error('Markdown 加载失败', e)
     MarkdownPreviewComponent.value = null
@@ -162,7 +176,7 @@ const loadMarkdown = async (force = false) => {
 // ============================================================
 // 文章详情
 // ============================================================
-const renderArticleItem = async() => {
+const renderArticleItem = async () => {
   // 切换文章即折叠目录卡：展开态只属于当时那篇文章（主题重载不走这里，不折叠）
   tocRef.value?.collapseToc()
   // 请求代次：详情页之间跳转或中途离开时会有多个请求在飞，只有最新一次可被采纳
@@ -181,7 +195,7 @@ const renderArticleItem = async() => {
     if (String(id) === String(route.params.id)) isLoading.value = false
   }
   // 更新文章浏览量到 redis（article.id 值是对外 url_id，后端解析为真实 id）
-  updateViewCountApi(res.data.articleItem.id).catch(err => console.error('更新浏览量失败', err))
+  updateViewCountApi(res.data.articleItem.id).catch((err) => console.error('更新浏览量失败', err))
 
   // 期间路由已切走：本次结果作废，不覆盖正文也不 emit，否则会把这篇的相关文章写到别的页面
   if (String(id) !== String(route.params.id)) return
@@ -221,7 +235,7 @@ watch(preview, (val) => {
   })
 })
 
-const updateFavoriteIcon  = async() => {
+const updateFavoriteIcon = async () => {
   const res = await articleDetailApi(props.id)
   isFavorite.value = res.data.isFavorite || false
 }
@@ -245,12 +259,12 @@ const handleFavoriteToggle = async () => {
   try {
     const res = await toggleFavoriteApi(article.value.id)
     isFavorite.value = res.data.isFavorite
-      // 更新文章收藏数显示
-      if (res.data.isFavorite) {
-        article.value.favoriteCount = (article.value.favoriteCount || 0) + 1
-      } else {
-        article.value.favoriteCount = Math.max(0, (article.value.favoriteCount || 0) - 1)
-      }
+    // 更新文章收藏数显示
+    if (res.data.isFavorite) {
+      article.value.favoriteCount = (article.value.favoriteCount || 0) + 1
+    } else {
+      article.value.favoriteCount = Math.max(0, (article.value.favoriteCount || 0) - 1)
+    }
   } catch (error) {
     // 401（业务码/HTTP）已由 http.js 拦截器统一清理并提示，此处仅记录，不做重复处理
     console.error('收藏操作失败', error)
@@ -282,9 +296,12 @@ const handleCopyClick = (e) => {
 const themeStore = useThemeStore()
 
 // 配置的编辑器主题变化（github↔vuepress）时强制重新加载 Markdown
-watch(() => configStore.getArticleTheme(), () => {
-  if (isArticleLoaded.value) loadMarkdown(true)
-})
+watch(
+  () => configStore.getArticleTheme(),
+  () => {
+    if (isArticleLoaded.value) loadMarkdown(true)
+  }
+)
 
 // ============================================================
 // 生命周期
@@ -293,29 +310,39 @@ onMounted(() => {
   renderArticleItem()
 })
 
-watch(() => route.params.id, (newId) => {
-  if (newId) renderArticleItem()
-})
+watch(
+  () => route.params.id,
+  (newId) => {
+    if (newId) renderArticleItem()
+  }
+)
 
 // 监听主题切换，重建 TOC 目录
-watch(() => themeStore.isDark, () => {
-  const scrollY = window.scrollY
-  nextTick(() => {
-    setTimeout(() => {
-      tocRef.value?.generateAnchors()
-      // 恢复滚动位置，避免主题切换导致页面跳动
-      window.scrollTo({ top: scrollY })
-    }, 100)
-  })
-})
-
-watch(() => isLoggedIn.value, () => {
-  if (isLoggedIn.value) {
-    updateFavoriteIcon()
-  } else {
-    isFavorite.value = false
+watch(
+  () => themeStore.isDark,
+  () => {
+    const scrollY = window.scrollY
+    nextTick(() => {
+      setTimeout(() => {
+        tocRef.value?.generateAnchors()
+        // 恢复滚动位置，避免主题切换导致页面跳动
+        window.scrollTo({ top: scrollY })
+      }, 100)
+    })
   }
-}, { immediate: false }) // 页面初始化时不触发，避免重复请求
+)
+
+watch(
+  () => isLoggedIn.value,
+  () => {
+    if (isLoggedIn.value) {
+      updateFavoriteIcon()
+    } else {
+      isFavorite.value = false
+    }
+  },
+  { immediate: false }
+) // 页面初始化时不触发，避免重复请求
 </script>
 
 <style scoped>
@@ -383,7 +410,7 @@ watch(() => isLoggedIn.value, () => {
      第 1 行 :first-child   → 默认 100%，可在此改 max-width
      第 2 行 :nth-child(2)  → Vuetify 默认 max-width 50%
    修改宽度就在下方规则里调整即可 */
- .detail-skeleton-content :deep(.v-skeleton-loader__text:first-child) {
+.detail-skeleton-content :deep(.v-skeleton-loader__text:first-child) {
   max-width: 70%;
 }
 /* 骨高取正文字号 16px（骨代表字形墨迹、不代表行盒）；骨距 = (行高 30.4 − 16) / 2 = 7.2px，
@@ -450,5 +477,4 @@ watch(() => isLoggedIn.value, () => {
 .detail-xs .detail-skeleton-title :deep(.v-skeleton-loader__heading) {
   height: 34px;
 }
-
 </style>

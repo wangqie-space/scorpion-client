@@ -31,7 +31,7 @@
       <!-- 目录头部 -->
       <div class="toc-header-fixed">
         <v-card-title class="py-2 text-caption d-flex justify-space-between alien-item-center bg-surface">
-          <span style="align-self: center;">文章目录</span>
+          <span style="align-self: center">文章目录</span>
           <v-btn icon variant="text" size="small" class="app-icon-btn" @click.stop="handleToggleToc">
             <v-icon>mdi-close</v-icon>
           </v-btn>
@@ -42,11 +42,7 @@
       <!-- 目录列表 -->
       <v-list density="compact" v-model:selected="selectedTocItem" class="pt-4">
         <template v-for="(anchor, index) in tocAnchors" :key="`anchor-${index}`">
-          <v-list-item
-            :value="anchor"
-            @click="handleAnchorClick(anchor)"
-            :class="getIndentClass(anchor.level)"
-          >
+          <v-list-item :value="anchor" @click="handleAnchorClick(anchor)" :class="getIndentClass(anchor.level)">
             <v-list-item-title>
               <v-tooltip
                 v-model="tooltipVisible[index]"
@@ -61,7 +57,7 @@
                 <template v-slot:activator="{ props: tooltipProps }">
                   <span
                     v-bind="tooltipProps"
-                    :ref="el => setTitleRef(el, index)"
+                    :ref="(el) => setTitleRef(el, index)"
                     class="toc-title-text"
                     @mouseenter="handleTitleMouseEnter(index)"
                     @mouseleave="handleTitleMouseLeave(index)"
@@ -122,7 +118,7 @@ const tocFontScale = computed(() => (display.mobile.value ? 0.85 : 1))
 
 const existingLevels = computed(() => {
   if (tocAnchors.value.length === 0) return []
-  return [...new Set(tocAnchors.value.map(a => a.level))].sort((a, b) => a - b)
+  return [...new Set(tocAnchors.value.map((a) => a.level))].sort((a, b) => a - b)
 })
 
 const hasToc = computed(() => {
@@ -163,19 +159,19 @@ const generateTocAnchors = () => {
 
   const selector = 'h1,h2,h3,h4,h5,h6'
   const anchors = props.preview.$el.querySelectorAll(selector)
-  const titles = Array.from(anchors).filter(title => !!title.innerText.trim())
+  const titles = Array.from(anchors).filter((title) => !!title.innerText.trim())
 
   if (!titles.length) {
     tocAnchors.value = []
     return
   }
 
-  const hTags = Array.from(new Set(titles.map(title => title.tagName))).sort()
+  const hTags = Array.from(new Set(titles.map((title) => title.tagName))).sort()
 
   // 尝试恢复之前的高亮项
   const previousTitle = selectedTocItem.value[0]?.title
 
-  tocAnchors.value = titles.map(el => ({
+  tocAnchors.value = titles.map((el) => ({
     title: el.innerText,
     lineIndex: el.getAttribute('data-v-md-line'),
     indent: hTags.indexOf(el.tagName),
@@ -185,7 +181,7 @@ const generateTocAnchors = () => {
 
   if (tocAnchors.value.length > 0) {
     if (previousTitle) {
-      const match = tocAnchors.value.find(a => a.title === previousTitle)
+      const match = tocAnchors.value.find((a) => a.title === previousTitle)
       selectedTocItem.value = match ? [match] : [tocAnchors.value[0]]
     } else {
       selectedTocItem.value = [tocAnchors.value[0]]
@@ -220,9 +216,8 @@ const updateActiveToc = () => {
 
   const ACTIVATION_OFFSET = POSITION_CONFIG.ACTIVATION_OFFSET
 
-  const activeAnchor = [...tocAnchors.value]
-    .reverse()
-    .find(anchor => {
+  const activeAnchor =
+    [...tocAnchors.value].reverse().find((anchor) => {
       const rect = anchor.element?.getBoundingClientRect()
       return rect && rect.top <= ACTIVATION_OFFSET
     }) || tocAnchors.value[0]
@@ -274,9 +269,7 @@ const handleToggleToc = () => {
 const handleAnchorClick = (anchor) => {
   if (!props.preview || isScrollingToTarget) return
 
-  const heading = props.preview.$el.querySelector(
-    `[data-v-md-line="${anchor.lineIndex}"]`
-  )
+  const heading = props.preview.$el.querySelector(`[data-v-md-line="${anchor.lineIndex}"]`)
 
   if (heading) {
     isScrollingToTarget = true
@@ -338,39 +331,51 @@ const handleTitleMouseLeave = (index) => {
 // ============================================================
 
 // 正文卸载（切换文章 / 骨架屏期间）即清空旧目录，避免新正文挂载后旧目录先闪一帧
-watch(() => props.preview, (val) => {
-  if (!val) tocAnchors.value = []
-})
+watch(
+  () => props.preview,
+  (val) => {
+    if (!val) tocAnchors.value = []
+  }
+)
 
 // 监听目录卡显示状态，打开时滚动到高亮项
-watch(() => showToc.value, (newVal) => {
-  if (!hasToc.value) return
-  if (newVal && selectedTocItem.value[0] && !isScrollingToTarget) {
-    nextTick(() => {
-      setTimeout(() => {
-        scrollToActiveTocItem('smooth')
-      }, 150)
-    })
+watch(
+  () => showToc.value,
+  (newVal) => {
+    if (!hasToc.value) return
+    if (newVal && selectedTocItem.value[0] && !isScrollingToTarget) {
+      nextTick(() => {
+        setTimeout(() => {
+          scrollToActiveTocItem('smooth')
+        }, 150)
+      })
+    }
   }
-})
+)
 
 // 监听高亮项变化，自动滚动目录卡
-watch(() => selectedTocItem.value[0], () => {
-  if (!hasToc.value) return
-  nextTick(() => {
-    if (showToc.value && !isScrollingToTarget) {
-      debouncedScrollToc()
-    }
-  })
-})
+watch(
+  () => selectedTocItem.value[0],
+  () => {
+    if (!hasToc.value) return
+    nextTick(() => {
+      if (showToc.value && !isScrollingToTarget) {
+        debouncedScrollToc()
+      }
+    })
+  }
+)
 
 // 监听目录数量变化，触发 tooltip 溢出重新检测
-watch(() => tocAnchors.value.length, () => {
-  if (!hasToc.value) return
-  nextTick(() => {
-    titleElements.value = [...titleElements.value]
-  })
-})
+watch(
+  () => tocAnchors.value.length,
+  () => {
+    if (!hasToc.value) return
+    nextTick(() => {
+      titleElements.value = [...titleElements.value]
+    })
+  }
+)
 
 // ============================================================
 // 生命周期
@@ -465,12 +470,24 @@ defineExpose({
 // ============================================================
 // 缩进层级
 // ============================================================
-.toc-level-0 { padding-left: 16px !important; }
-.toc-level-1 { padding-left: 24px !important; }
-.toc-level-2 { padding-left: 32px !important; }
-.toc-level-3 { padding-left: 40px !important; }
-.toc-level-4 { padding-left: 48px !important; }
-.toc-level-5 { padding-left: 56px !important; }
+.toc-level-0 {
+  padding-left: 16px !important;
+}
+.toc-level-1 {
+  padding-left: 24px !important;
+}
+.toc-level-2 {
+  padding-left: 32px !important;
+}
+.toc-level-3 {
+  padding-left: 40px !important;
+}
+.toc-level-4 {
+  padding-left: 48px !important;
+}
+.toc-level-5 {
+  padding-left: 56px !important;
+}
 
 // ============================================================
 // 交互

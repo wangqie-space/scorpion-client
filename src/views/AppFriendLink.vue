@@ -1,14 +1,8 @@
 <template>
   <v-container :style="{ '--empty-state-scale': scale }">
-
-      <!-- ===== 顶部进度条 ===== -->
+    <!-- ===== 顶部进度条 ===== -->
     <div v-if="loading" class="loading-wrapper">
-      <v-progress-linear
-        indeterminate
-        color="warning"
-        height="2"
-        class="loading-bar"
-      />
+      <v-progress-linear indeterminate color="warning" height="2" class="loading-bar" />
     </div>
 
     <v-sheet class="mx-auto" :width="sheetWidth">
@@ -50,10 +44,7 @@
         </v-row>
 
         <!-- ===== 无限滚动加载 ===== -->
-        <v-infinite-scroll
-          :status="scrollStatus"
-          @load="loadMore"
-        >
+        <v-infinite-scroll :status="scrollStatus" @load="loadMore">
           <template v-slot:loading>
             <div class="text-center py-4">
               <v-progress-circular indeterminate size="32" color="primary" />
@@ -79,7 +70,10 @@
         />
       </v-card>
 
-      <div class="mt-5" v-if="(configStore.getUserLoginEnabled() || isLoggedIn) && configStore.getFriendLinkCommentEnabled()">
+      <div
+        class="mt-5"
+        v-if="(configStore.getUserLoginEnabled() || isLoggedIn) && configStore.getFriendLinkCommentEnabled()"
+      >
         <!-- 复用 AppComment 组件，传入友链 ID 和 API 类型 -->
         <AppComment
           :articleId="null"
@@ -94,7 +88,7 @@
 </template>
 
 <script setup>
-import { ref, computed  } from 'vue'
+import { ref, computed } from 'vue'
 import AppComment from '@/components/AppComment.vue'
 import { useConfigStore } from '@/store/config'
 import { useUserStore } from '@/store/user'
@@ -121,24 +115,24 @@ const { name: breakpointName } = useDisplay()
 const sheetWidth = computed(() => {
   const bp = breakpointName.value
   // 9/12 = 75%，这里用百分比
-  if (bp === 'xs') return '100%'   // 手机屏幕占 100%
-  if (bp === 'sm') return '90%'    // 小屏幕占 90%
-  if (bp === 'md') return '85%'    // 中等屏幕占 85%
-  if (bp === 'lg') return '75%'    // 大屏幕占 75%（9/12）
-  if (bp === 'xl') return '70%'    // 超大屏幕占 70%
-  return '75%'                     // xxl 占 75%
+  if (bp === 'xs') return '100%' // 手机屏幕占 100%
+  if (bp === 'sm') return '90%' // 小屏幕占 90%
+  if (bp === 'md') return '85%' // 中等屏幕占 85%
+  if (bp === 'lg') return '75%' // 大屏幕占 75%（9/12）
+  if (bp === 'xl') return '70%' // 超大屏幕占 70%
+  return '75%' // xxl 占 75%
 })
 
 // 根据屏幕宽度动态计算每行列数
 // xs: 1 列，sm: 2 列，md: 3 列，lg: 4 列，xl: 5 列，xxl: 6 列
 const cols = computed(() => {
   const bp = breakpointName.value
-  if (bp === 'xs') return 12      // 1 列
-  if (bp === 'sm') return 6       // 2 列
-  if (bp === 'md') return 4       // 3 列
-  if (bp === 'lg') return 3       // 4 列
-  if (bp === 'xl') return 2.4     // 5 列（12/5）
-  return 2                        // xxl: 6 列（12/6）
+  if (bp === 'xs') return 12 // 1 列
+  if (bp === 'sm') return 6 // 2 列
+  if (bp === 'md') return 4 // 3 列
+  if (bp === 'lg') return 3 // 4 列
+  if (bp === 'xl') return 2.4 // 5 列（12/5）
+  return 2 // xxl: 6 列（12/6）
 })
 
 const sm = computed(() => {
@@ -177,7 +171,7 @@ const params = ref({
   pageSize: 12
 })
 const total = ref(0)
-const hasMore = ref(true)  // 是否还有更多数据
+const hasMore = ref(true) // 是否还有更多数据
 const scrollStatus = ref('') // 滚动状态：'', 'loading', 'empty'
 
 // 友链评论总数

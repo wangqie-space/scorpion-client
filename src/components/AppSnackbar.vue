@@ -14,7 +14,7 @@
   >
     <slot>
       <!-- 默认行内布局 -->
-      <div class="d-flex align-center" style="gap: 12px;">
+      <div class="d-flex align-center" style="gap: 12px">
         <!-- 图标 -->
         <v-icon v-if="config.icon" :icon="config.icon" :color="config.iconColor" size="24"></v-icon>
 
@@ -26,13 +26,7 @@
         </div>
 
         <!-- 关闭按钮 -->
-        <v-btn
-          v-if="config.showCloseBtn"
-          :color="config.btnColor"
-          variant="text"
-          size="small"
-          @click="visible = false"
-        >
+        <v-btn v-if="config.showCloseBtn" :color="config.btnColor" variant="text" size="small" @click="visible = false">
           {{ config.btnText }}
         </v-btn>
         <!-- 自定义按钮 -->
@@ -73,7 +67,7 @@ const config = reactive({
   showCloseBtn: true,
   btnText: '关闭',
   btnColor: 'on-surface',
-  persistent: false,
+  persistent: false
 })
 
 // ============================================================
@@ -94,7 +88,7 @@ const show = (options) => {
       location: options.location || 'top center',
       icon: options.icon || '',
       iconColor: options.iconColor || '',
-      timeout: options.persistent ? -1 : (options.timeout !== undefined ? options.timeout : 3000),
+      timeout: options.persistent ? -1 : options.timeout !== undefined ? options.timeout : 3000,
       variant: options.variant || 'elevated',
       rounded: options.rounded || 'md',
       showCloseBtn: options.showCloseBtn !== false,
@@ -103,7 +97,7 @@ const show = (options) => {
       persistent: options.persistent || false,
       showActionBtn: options.showActionBtn || false,
       actionBtnText: options.actionBtnText || '查看详情',
-      actionBtnColor: options.actionBtnColor || 'primary',
+      actionBtnColor: options.actionBtnColor || 'primary'
     })
     actionCallback = options.onAction || null
   }
@@ -156,7 +150,7 @@ const error = (text, title, options = {}) => {
     icon: finalOptions.icon || 'mdi-alert-circle-outline',
     iconColor: finalOptions.iconColor || '',
     persistent: finalOptions.persistent || false,
-    timeout: finalOptions.persistent ? -1 : (finalOptions.timeout || 3000),
+    timeout: finalOptions.persistent ? -1 : finalOptions.timeout || 3000,
     ...finalOptions
   })
 }
@@ -172,7 +166,7 @@ const success = (text, title, options = {}) => {
     icon: finalOptions.icon || 'mdi-check-circle',
     iconColor: finalOptions.iconColor || '',
     persistent: finalOptions.persistent || false,
-    timeout: finalOptions.persistent ? -1 : (finalOptions.timeout || 3000),
+    timeout: finalOptions.persistent ? -1 : finalOptions.timeout || 3000,
     ...finalOptions
   })
 }
@@ -188,7 +182,7 @@ const warning = (text, title, options = {}) => {
     icon: finalOptions.icon || 'mdi-alert',
     iconColor: finalOptions.iconColor || '',
     persistent: finalOptions.persistent || false,
-    timeout: finalOptions.persistent ? -1 : (finalOptions.timeout || 3000),
+    timeout: finalOptions.persistent ? -1 : finalOptions.timeout || 3000,
     ...finalOptions
   })
 }
@@ -204,7 +198,7 @@ const info = (text, title, options = {}) => {
     icon: finalOptions.icon || 'mdi-information',
     iconColor: finalOptions.iconColor || '',
     persistent: finalOptions.persistent || false,
-    timeout: finalOptions.persistent ? -1 : (finalOptions.timeout || 3000),
+    timeout: finalOptions.persistent ? -1 : finalOptions.timeout || 3000,
     ...finalOptions
   })
 }

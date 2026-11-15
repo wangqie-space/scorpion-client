@@ -14,9 +14,13 @@ const visible = ref(false)
  * @param {import('vue').Ref<boolean>} shown 骨架屏是否可见
  */
 export function usePageSkeletonReporter(shown) {
-  watch(shown, (v) => {
-    visible.value = v
-  }, { immediate: true })
+  watch(
+    shown,
+    (v) => {
+      visible.value = v
+    },
+    { immediate: true }
+  )
   onScopeDispose(() => {
     visible.value = false
   })

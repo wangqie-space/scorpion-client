@@ -1,4 +1,5 @@
-html, body {
+html,
+body {
   /* 防页面横向溢出只需 overflow-x: clip。不要加 touch-action: pan-y：
      它的交集会一路算到视口，连带禁掉捏合缩放（Android Chrome 上整页无法放大），
      而代码块等内部横滚容器本就不受它约束。 */
@@ -24,8 +25,11 @@ html, body {
 // 等宽代码字体回退链（!important 必要：覆盖 v-md-editor 主题 CSS 更高优先级的选择器）
 // 末尾接全站中文栈：上面的等宽字体都没有中文字形，不接会落到 generic monospace（Windows 上是宋体），与全站中文不一致
 .v-md-editor-preview {
-  pre, code {
-    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Source Code Pro', 'Consolas', 'Courier New', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace !important;
+  pre,
+  code {
+    font-family:
+      'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Source Code Pro', 'Consolas', 'Courier New', 'Noto Sans SC',
+      'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace !important;
     // 连字（=> != 等）：JetBrains Mono 的连字在 calt 特性里（GSUB 无 liga），故用规范属性 contextual
     font-variant-ligatures: contextual;
   }
@@ -37,7 +41,8 @@ html, body {
  * 而 scrollbar-color 是可继承属性——设在 html/body 上会一路传给所有后代，
  * 使代码块等内部滚动条退回默认 15px（横向尤其明显）。 */
 @supports not selector(::-webkit-scrollbar) {
-  html, body {
+  html,
+  body {
     // Firefox：webkit 伪元素不可用，只能走标准属性
     // 第二个颜色是底槽，与下方 ::-webkit-scrollbar-track 保持一致，改底槽两处一起改
     scrollbar-width: thin;
@@ -81,9 +86,9 @@ html, body {
 /* ========== 首页列表卡片标题字号：唯一旋钮（改字号只动 --article-title-fs） ==========
    骨架骨高/间距/留白、xs 标题盒高都由它 calc 派生；行高需 ≥ 字号 × 1.25，否则切降部 */
 :root {
-  --article-title-fs: 18px;   /* xs 档见下方媒体查询；原 16px */
+  --article-title-fs: 18px; /* xs 档见下方媒体查询；原 16px */
   --article-title-lh: 26px;
-  --article-title-lift: 4px;  /* 整行上移，让首行墨迹顶落在封面顶边上 */
+  --article-title-lift: 4px; /* 整行上移，让首行墨迹顶落在封面顶边上 */
 }
 
 @media (max-width: 599.98px) {
@@ -98,7 +103,7 @@ html, body {
    简介只在 md+ 显示，故无断点分档。骨架屏的骨距由它 calc 派生
    （骨高固定 14px = 字号，上下留白各（行高 − 14） / 2，2 行骨合计 = 2 × 行高） */
 :root {
-  --article-desc-lh: 22px;   /* 字号 14px × 1.571；原值 16px（Vuetify 默认，未显式写过） */
+  --article-desc-lh: 22px; /* 字号 14px × 1.571；原值 16px（Vuetify 默认，未显式写过） */
 }
 
 /* ========== 图片懒加载占位：浅灰背景（骨架屏视觉），替代 coverRect 静态图 ========== */

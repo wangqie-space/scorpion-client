@@ -39,7 +39,9 @@
           @mousedown.prevent
           @click="handlePick(emoji)"
           @keydown.enter.prevent.stop="handlePick(emoji)"
-        >{{ emoji }}</button>
+        >
+          {{ emoji }}
+        </button>
       </div>
     </v-sheet>
   </v-menu>

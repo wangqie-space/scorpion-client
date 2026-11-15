@@ -16,7 +16,11 @@
           <v-breadcrumbs-item
             :disabled="item.disabled"
             @click="handleItemClick(item)"
-            :class="[smAndUp ? 'text-body-2' : 'text-caption', item.to && !item.disabled ? 'breadcrumb-link' : '', item.isSubCate ? 'breadcrumb-sub' : '']"
+            :class="[
+              smAndUp ? 'text-body-2' : 'text-caption',
+              item.to && !item.disabled ? 'breadcrumb-link' : '',
+              item.isSubCate ? 'breadcrumb-sub' : ''
+            ]"
           >
             {{ item.title }}
           </v-breadcrumbs-item>
@@ -93,7 +97,9 @@ const props = defineProps({
 const tagStore = useTagStore()
 const tagMap = computed(() => {
   const map = {}
-  tagStore.list.forEach(t => { map[t.id] = t.name })
+  tagStore.list.forEach((t) => {
+    map[t.id] = t.name
+  })
   return map
 })
 
@@ -130,7 +136,7 @@ const findCategoryPath = (nodes, targetId) => {
 const isProfilePage = computed(() => route.name === 'Profile')
 
 // 页面身份按路由记录判定，兼容 /ABOUT、/DETAIL/:id 等写法
-const isAboutPage = computed(() => route.matched.some(record => record.path === '/about'))
+const isAboutPage = computed(() => route.matched.some((record) => record.path === '/about'))
 const isDetailPage = computed(() => route.name === 'detail')
 
 /**
@@ -158,7 +164,7 @@ const items = computed(() => {
   }
 
   // 静态页面：按匹配到的路由记录取标签，避免大小写/尾斜杠写法漏判
-  const staticPath = route.matched.map(record => record.path).find(recordPath => PAGE_LABELS[recordPath])
+  const staticPath = route.matched.map((record) => record.path).find((recordPath) => PAGE_LABELS[recordPath])
   if (staticPath) {
     result.push({ title: PAGE_LABELS[staticPath], disabled: true })
     return result
@@ -214,7 +220,6 @@ const handleItemClick = (item) => {
   if (item.disabled || !item.to) return
   router.push(item.to)
 }
-
 </script>
 
 <style scoped lang="scss">

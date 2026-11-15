@@ -2,22 +2,11 @@
   <v-sheet class="pa-6">
     <v-form ref="profileFormRef">
       <div class="d-flex justify-end mb-4">
-        <v-btn
-          color="warning"
-          variant="outlined"
-          size="small"
-          @click="showChangePasswordDialog = true"
-        >
+        <v-btn color="warning" variant="outlined" size="small" @click="showChangePasswordDialog = true">
           <v-icon size="18">mdi-lock-reset</v-icon>
           修改密码
         </v-btn>
-        <v-btn
-          color="error"
-          variant="outlined"
-          size="small"
-          class="ml-2"
-          @click="openCancelDialog"
-        >
+        <v-btn color="error" variant="outlined" size="small" class="ml-2" @click="openCancelDialog">
           <v-icon size="18">mdi-account-remove</v-icon>
           注销账号
         </v-btn>
@@ -55,14 +44,7 @@
               <v-icon size="18">mdi-camera</v-icon>
             </v-btn> -->
           </div>
-          <v-btn
-            variant="text"
-            color="primary"
-            size="small"
-            @click="triggerFileInput"
-          >
-            更换头像
-          </v-btn>
+          <v-btn variant="text" color="primary" size="small" @click="triggerFileInput"> 更换头像 </v-btn>
         </v-col>
       </v-row>
 
@@ -84,7 +66,7 @@
         variant="outlined"
         density="comfortable"
         class="mb-3"
-        :rules="[v => !!v || '昵称不能为空']"
+        :rules="[(v) => !!v || '昵称不能为空']"
       ></v-text-field>
 
       <!-- 手机号 -->
@@ -95,9 +77,7 @@
         variant="outlined"
         density="comfortable"
         class="mb-3"
-        :rules="[
-          v => !v || /^1[3-9]\d{9}$/.test(v) || '请输入正确的手机号'
-        ]"
+        :rules="[(v) => !v || /^1[3-9]\d{9}$/.test(v) || '请输入正确的手机号']"
       ></v-text-field>
 
       <!-- 邮箱（只读） -->
@@ -112,11 +92,7 @@
 
       <!-- 操作按钮 -->
       <div class="d-flex justify-center mt-6">
-        <v-btn
-          color="primary"
-          :loading="saving"
-          @click="saveProfile"
-        >
+        <v-btn color="primary" :loading="saving" @click="saveProfile">
           <v-icon>mdi-content-save</v-icon>
           保存
         </v-btn>
@@ -144,7 +120,7 @@
               color="primary"
               variant="outlined"
               density="compact"
-              :rules="[v => !!v || '请输入原密码']"
+              :rules="[(v) => !!v || '请输入原密码']"
               :prepend-inner-icon="oldShowPassword ? 'mdi-lock-open-outline' : 'mdi-lock-outline'"
               class="mb-3"
             ></v-text-field>
@@ -157,10 +133,7 @@
               color="primary"
               variant="outlined"
               density="compact"
-              :rules="[
-                v => !!v || '请输入新密码',
-                v => PASSWORD_REGEX.test(v) || PASSWORD_MESSAGE
-              ]"
+              :rules="[(v) => !!v || '请输入新密码', (v) => PASSWORD_REGEX.test(v) || PASSWORD_MESSAGE]"
               :prepend-inner-icon="newShowPassword ? 'mdi-lock-open-outline' : 'mdi-lock-outline'"
               class="mb-3"
             ></v-text-field>
@@ -173,10 +146,7 @@
               color="primary"
               variant="outlined"
               density="compact"
-              :rules="[
-                v => !!v || '请确认新密码',
-                v => v === passwordData.newPassword || '两次输入的密码不一致'
-              ]"
+              :rules="[(v) => !!v || '请确认新密码', (v) => v === passwordData.newPassword || '两次输入的密码不一致']"
               :prepend-inner-icon="confirmShowPassword ? 'mdi-lock-open-outline' : 'mdi-lock-outline'"
             ></v-text-field>
           </v-form>
@@ -370,7 +340,7 @@ const { visible: newShowPassword, toggle: toggleNewPwd } = usePasswordVisibility
 const { visible: confirmShowPassword, toggle: toggleConfirmPwd } = usePasswordVisibility()
 
 // 关闭弹窗时清空，避免下次打开回填上次的密码和明文状态
-watch(showChangePasswordDialog, visible => {
+watch(showChangePasswordDialog, (visible) => {
   if (visible) return
   Object.assign(passwordData, { oldPassword: '', newPassword: '', confirmPassword: '' })
   oldShowPassword.value = false
@@ -486,7 +456,7 @@ defineExpose({
   border-radius: 50% !important;
   // background-color: white !important;
   // box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  }
+}
 
 // ============================================================
 // 移动端弹窗字号缩放

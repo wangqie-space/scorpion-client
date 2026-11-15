@@ -58,7 +58,7 @@ export const StealthStorage = {
       if (salt && !decoded.endsWith(salt)) return null
       const value = salt ? decoded.slice(0, -salt.length) : decoded
       return value // 直接返回字符串
-    } catch(e) {
+    } catch (e) {
       return null
     }
   },
@@ -98,4 +98,3 @@ export const StealthStorage = {
     return result
   }
 }
-

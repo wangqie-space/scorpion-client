@@ -46,7 +46,7 @@ export const userInfoApi = (options = {}) => http.get('/user/userDetailInfo', op
  * 用户注销
  * @returns {Promise}
  */
-export const userLogoutApi = () => http.get("/user/logout")
+export const userLogoutApi = () => http.get('/user/logout')
 
 /**
  * 分页查询用户收藏列表
@@ -95,11 +95,11 @@ export const deleteCommentApi = (commentId) => {
  * @returns {Promise}
  */
 export const userUpdateInfoApi = (params) => {
-    const formData = new FormData()
-    for(const k in params){
-        if(params[k] != null){
-        formData.append(k, params[k])
-        }
+  const formData = new FormData()
+  for (const k in params) {
+    if (params[k] != null) {
+      formData.append(k, params[k])
     }
-    return http.put('/user/updateUserDetailInfo', formData, { timeout: 35000 }) // 资料/头像上传超时 35 秒
+  }
+  return http.put('/user/updateUserDetailInfo', formData, { timeout: 35000 }) // 资料/头像上传超时 35 秒
 }

@@ -4,17 +4,65 @@ import { h } from 'vue'
 import { VSvgIcon } from 'vuetify/components/VIcon'
 import { aliases } from 'vuetify/iconsets/mdi-svg'
 import {
-  mdiAccount, mdiAccountBadge, mdiAccountCowboyHat, mdiAccountMusic,
-  mdiAccountOffOutline, mdiAccountRemove, mdiAccountStar, mdiAlert, mdiAlertCircleOutline,
-  mdiArrowRight, mdiCamera, mdiChatOutline, mdiCheckCircle, mdiChevronDown, mdiChevronRight,
-  mdiChevronUp, mdiClockAlertOutline, mdiClockOutline, mdiClose, mdiComment,
-  mdiCommentOutline, mdiContentSave, mdiCrownOutline, mdiDelete, mdiDeleteOutline, mdiEmail,
-  mdiEmoticonHappyOutline, mdiEye, mdiEyeOff,
-  mdiFileDocument, mdiFileDocumentOutline, mdiGithub, mdiHeart, mdiHeartBroken, mdiHeartOutline,
-  mdiHome, mdiInboxOutline, mdiInformation, mdiLinkVariantOff, mdiLockOpenOutline, mdiLockOutline,
-  mdiLockReset, mdiLogin, mdiLogout, mdiMagnify, mdiMagnifyRemoveOutline, mdiMenu, mdiMenuDown,
-  mdiMessageText, mdiMessageTextOutline, mdiPin, mdiQqchat, mdiRefresh, mdiReply, mdiShieldCheck,
-  mdiText, mdiWeatherNight, mdiWechat, mdiWhiteBalanceSunny,
+  mdiAccount,
+  mdiAccountBadge,
+  mdiAccountCowboyHat,
+  mdiAccountMusic,
+  mdiAccountOffOutline,
+  mdiAccountRemove,
+  mdiAccountStar,
+  mdiAlert,
+  mdiAlertCircleOutline,
+  mdiArrowRight,
+  mdiCamera,
+  mdiChatOutline,
+  mdiCheckCircle,
+  mdiChevronDown,
+  mdiChevronRight,
+  mdiChevronUp,
+  mdiClockAlertOutline,
+  mdiClockOutline,
+  mdiClose,
+  mdiComment,
+  mdiCommentOutline,
+  mdiContentSave,
+  mdiCrownOutline,
+  mdiDelete,
+  mdiDeleteOutline,
+  mdiEmail,
+  mdiEmoticonHappyOutline,
+  mdiEye,
+  mdiEyeOff,
+  mdiFileDocument,
+  mdiFileDocumentOutline,
+  mdiGithub,
+  mdiHeart,
+  mdiHeartBroken,
+  mdiHeartOutline,
+  mdiHome,
+  mdiInboxOutline,
+  mdiInformation,
+  mdiLinkVariantOff,
+  mdiLockOpenOutline,
+  mdiLockOutline,
+  mdiLockReset,
+  mdiLogin,
+  mdiLogout,
+  mdiMagnify,
+  mdiMagnifyRemoveOutline,
+  mdiMenu,
+  mdiMenuDown,
+  mdiMessageText,
+  mdiMessageTextOutline,
+  mdiPin,
+  mdiQqchat,
+  mdiRefresh,
+  mdiReply,
+  mdiShieldCheck,
+  mdiText,
+  mdiWeatherNight,
+  mdiWechat,
+  mdiWhiteBalanceSunny
 } from '@mdi/js'
 
 // 白名单：kebab-case 图标名 → SVG path
@@ -77,7 +125,7 @@ const whitelist = {
   'mdi-text': mdiText,
   'mdi-weather-night': mdiWeatherNight,
   'mdi-wechat': mdiWechat,
-  'mdi-white-balance-sunny': mdiWhiteBalanceSunny,
+  'mdi-white-balance-sunny': mdiWhiteBalanceSunny
 }
 
 // 图标集组件：'mdi-xxx' → 查白名单；'svg:...'（Vuetify 内部别名）→ 剥离前缀
@@ -95,6 +143,6 @@ export default {
   defaultSet: 'mdi',
   aliases, // Vuetify 内部组件图标（分页箭头/下拉/checkbox/评分/loading 等）
   sets: {
-    mdi: { component: MdiSvgIcon },
-  },
+    mdi: { component: MdiSvgIcon }
+  }
 }

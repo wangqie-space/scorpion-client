@@ -1,5 +1,9 @@
 <template>
-  <div v-if="smAndDown && (tagList.length > 0 || articleList.length > 0)" class="mt-5" :style="{ '--related-scale': scale }">
+  <div
+    v-if="smAndDown && (tagList.length > 0 || articleList.length > 0)"
+    class="mt-5"
+    :style="{ '--related-scale': scale }"
+  >
     <!-- 相关文章 — 完全复用 AppSidebar 样式 -->
     <AppBlogBox v-if="articleList.length > 0" :title="titles.articles">
       <v-list class="sidebar-article-list">
@@ -10,11 +14,7 @@
           :to="{ name: 'detail', params: { id: item.id } }"
         >
           <template v-slot:prepend>
-            <v-img
-              class="customImg"
-              :src="item.cover || coverRect"
-              width="90"
-            />
+            <v-img class="customImg" :src="item.cover || coverRect" width="90" />
           </template>
           <v-list-item-title class="text-caption">{{ item.title }}</v-list-item-title>
           <v-list-item-subtitle class="text-caption">{{ item.createTime }}</v-list-item-subtitle>
@@ -34,7 +34,8 @@
           :value="item.id"
           base-color="primary"
           @click="onSearch('tag', item.id)"
-        >{{ item.name }}</v-chip>
+          >{{ item.name }}</v-chip
+        >
       </v-chip-group>
     </AppBlogBox>
   </div>
@@ -78,19 +79,27 @@ const articleList = ref([])
 // 数据同步
 // ============================================================
 // 同步 props → 本地 ref，与 AppSidebar handleDetailData 逻辑一致
-watch(() => props.tags, (val) => {
-  if (val && val.length > 0) {
-    titles.value.tags = '标签'
-    tagList.value = val
-  }
-}, { immediate: true })
+watch(
+  () => props.tags,
+  (val) => {
+    if (val && val.length > 0) {
+      titles.value.tags = '标签'
+      tagList.value = val
+    }
+  },
+  { immediate: true }
+)
 
-watch(() => props.articles, (val) => {
-  if (val && val.length > 0) {
-    titles.value.articles = '相关文章'
-    articleList.value = val
-  }
-}, { immediate: true })
+watch(
+  () => props.articles,
+  (val) => {
+    if (val && val.length > 0) {
+      titles.value.articles = '相关文章'
+      articleList.value = val
+    }
+  },
+  { immediate: true }
+)
 </script>
 
 <style scoped lang="scss">

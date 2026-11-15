@@ -1,10 +1,7 @@
 <template>
   <!-- ===== 应用标题/Logo ===== -->
   <v-app-bar-title>
-    <router-link
-      to="/"
-      style="color: inherit; text-decoration: none;"
-    >
+    <router-link to="/" style="color: inherit; text-decoration: none">
       {{ appTitle }}
     </router-link>
   </v-app-bar-title>
@@ -13,11 +10,7 @@
   <div class="d-flex ml-4">
     <template v-for="item in categories" :key="item.id">
       <!-- 有子菜单：hover 展开下拉，箭头跟随状态旋转 -->
-      <v-menu
-        v-if="hasChildren(item)"
-        open-on-hover
-        location="bottom"
-      >
+      <v-menu v-if="hasChildren(item)" open-on-hover location="bottom">
         <template v-slot:activator="{ props, isActive }">
           <v-btn
             v-bind="props"
@@ -33,23 +26,14 @@
           </v-btn>
         </template>
         <v-list density="compact">
-          <v-list-item
-            v-for="child in item.children"
-            :key="child.id"
-            @click="handleNavClick('cate',child.id)"
-          >
+          <v-list-item v-for="child in item.children" :key="child.id" @click="handleNavClick('cate', child.id)">
             <v-list-item-title>{{ child.name }}</v-list-item-title>
           </v-list-item>
         </v-list>
       </v-menu>
 
       <!-- 无子菜单：直接点击跳转 -->
-      <v-btn
-        v-else
-        variant="text"
-        @click="handleNavClick('cate',item.id)"
-        class="text-none"
-      >
+      <v-btn v-else variant="text" @click="handleNavClick('cate', item.id)" class="text-none">
         {{ item.name }}
       </v-btn>
     </template>
@@ -58,39 +42,25 @@
       variant="text"
       @click="handleNavClick('friendLink')"
       class="text-none"
-      >友链</v-btn>
-    <v-btn
-      v-if="configStore.getAboutEnabled()"
-      variant="text"
-      @click="handleNavClick('about')"
-      class="text-none"
-      >关于</v-btn>
+      >友链</v-btn
+    >
+    <v-btn v-if="configStore.getAboutEnabled()" variant="text" @click="handleNavClick('about')" class="text-none"
+      >关于</v-btn
+    >
 
     <!-- ===== 右侧用户区域 - 桌面端 ===== -->
     <v-spacer></v-spacer>
 
     <!-- ===== 桌面端主题切换按钮 ===== -->
-    <v-btn
-      @click="handleToggleTheme"
-      variant="text"
-      class="mr-2"
-    >
+    <v-btn @click="handleToggleTheme" variant="text" class="mr-2">
       <v-icon>{{ themeStore.isDark ? 'mdi-white-balance-sunny' : 'mdi-weather-night' }}</v-icon>
     </v-btn>
 
     <div v-if="isLoggedIn">
       <!-- 用户信息下拉菜单 -->
-      <v-menu
-        location="bottom"
-        offset-y
-        transition="slide-y-transition"
-      >
+      <v-menu location="bottom" offset-y transition="slide-y-transition">
         <template v-slot:activator="{ props }">
-          <div
-            v-bind="props"
-            class="user-info-wrapper cursor-pointer d-flex align-center"
-            style="cursor: pointer;"
-          >
+          <div v-bind="props" class="user-info-wrapper cursor-pointer d-flex align-center" style="cursor: pointer">
             <v-avatar size="32" color="white" class="mr-2">
               <v-icon color="primary" v-if="!userAvatar">mdi-account</v-icon>
               <v-img v-else :src="userAvatar" alt="avatar"></v-img>

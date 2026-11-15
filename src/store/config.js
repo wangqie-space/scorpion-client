@@ -16,8 +16,8 @@
  *   所有 getValue('comment.article_comment_enabled') 自动读 this.user.comment...
  */
 
-import { defineStore } from "pinia"
-import { getConfigApi } from "@/api/config"
+import { defineStore } from 'pinia'
+import { getConfigApi } from '@/api/config'
 
 // ============================================================
 // key 按 group 归类（唯一需要手动维护的地方）
@@ -64,8 +64,8 @@ const _groupKeys = {
     'code_block.scrollbar_enabled',
     'captcha.client_enabled',
     'captcha.client_register_type',
-    'captcha.client_login_type',
-  ],
+    'captcha.client_login_type'
+  ]
 }
 
 // ============================================================
@@ -83,7 +83,10 @@ for (const [group, keys] of Object.entries(_groupKeys)) {
 // ============================================================
 function deepGet(obj, path) {
   let cur = obj
-  for (const k of path) { if (cur == null) return undefined; cur = cur[k] }
+  for (const k of path) {
+    if (cur == null) return undefined
+    cur = cur[k]
+  }
   return cur
 }
 
@@ -116,7 +119,6 @@ function deepMerge(target, src) {
 }
 
 export const useConfigStore = defineStore('config', {
-
   // ============================================================
   // 数据
   // ============================================================
@@ -128,7 +130,7 @@ export const useConfigStore = defineStore('config', {
     client: {
       websocket: {
         enabled: true,
-        backend_enabled: false,
+        backend_enabled: false
       },
 
       // 评论相关
@@ -152,7 +154,7 @@ export const useConfigStore = defineStore('config', {
         // 友链显示
         friend_link_enabled: false,
         // 关于页面显示
-        about_enabled: false,
+        about_enabled: false
       },
 
       // 用户相关
@@ -204,13 +206,13 @@ export const useConfigStore = defineStore('config', {
         // 轮播数量
         carousel_limit: 3,
         // 标签数量
-        tag_limit: 16,
+        tag_limit: 16
       },
       code_block: {
         // 代码块是否显示行号
         line_number_enabled: true,
         // 代码块是否显示滚动条
-        scrollbar_enabled: false,
+        scrollbar_enabled: false
       },
       captcha: {
         // 用户端验证码总开关
@@ -218,9 +220,9 @@ export const useConfigStore = defineStore('config', {
         // 用户端注册验证码类型
         client_register_type: 'default',
         // 用户端登录验证码类型（账号锁定后出现）
-        client_login_type: 'slider',
+        client_login_type: 'slider'
       }
-    },
+    }
   }),
 
   // ============================================================
@@ -284,35 +286,35 @@ export const useConfigStore = defineStore('config', {
     /**
      * 获取轮播数量限制
      */
-    getCarouselLimit(){
+    getCarouselLimit() {
       return this.getValue('article.carousel_limit') ?? 3
     },
 
     /**
      * 获取标签数量上限（0 表示不展示标签）
      */
-    getTagLimit(){
+    getTagLimit() {
       return this.getValue('article.tag_limit') ?? 16
     },
 
     /**
      * 获取代码块是否显示行号
      */
-    getCodeBlockLineNumberEnabled(){
+    getCodeBlockLineNumberEnabled() {
       return this.getValue('code_block.line_number_enabled') ?? true
     },
 
     /**
      * 获取代码块是否显示滚动条
      */
-    getCodeBlockScrollbarEnabled(){
+    getCodeBlockScrollbarEnabled() {
       return this.getValue('code_block.scrollbar_enabled') ?? false
     },
 
     /**
      * 获取用户端验证码总开关
      */
-    getClientCaptchaEnabled(){
+    getClientCaptchaEnabled() {
       return this.getValue('captcha.client_enabled') === true
     },
 
@@ -320,7 +322,7 @@ export const useConfigStore = defineStore('config', {
      * 获取用户端验证码类型
      * @param {String} scenario 场景：'register' 注册 / 'login' 登录
      */
-    getCaptchaType(scenario){
+    getCaptchaType(scenario) {
       const key = scenario === 'register' ? 'captcha.client_register_type' : 'captcha.client_login_type'
       return this.getValue(key) || (scenario === 'register' ? 'default' : 'slider')
     },
@@ -328,28 +330,28 @@ export const useConfigStore = defineStore('config', {
     /**
      * 获取友链是否启用
      */
-    getFriendLinkEnabled(){
+    getFriendLinkEnabled() {
       return this.getValue('nav.friend_link_enabled') === true
     },
 
     /**
      * 获取关于页面是否启用
      */
-    getAboutEnabled(){
+    getAboutEnabled() {
       return this.getValue('nav.about_enabled') === true
     },
 
     /**
      * 获取登录是否启用
      */
-    getUserLoginEnabled(){
+    getUserLoginEnabled() {
       return this.getValue('user.login_enabled') === true
     },
 
     /**
      * 获取其他登录是否启用
      */
-    getUserOtherLoginEnabled(){
+    getUserOtherLoginEnabled() {
       return this.getValue('user.other_login_enabled') === true
     },
 
@@ -363,7 +365,7 @@ export const useConfigStore = defineStore('config', {
     /**
      * 获取友链评论是否启用
      */
-    getFriendLinkCommentEnabled(){
+    getFriendLinkCommentEnabled() {
       return this.getValue('comment.friend_link_comment_enabled') === true
     },
 
@@ -418,42 +420,42 @@ export const useConfigStore = defineStore('config', {
     /**
      * 获取父评论分页大小
      */
-    getParentPageSize(){
+    getParentPageSize() {
       return this.getValue('comment.parent_page_size') ?? 10
     },
 
     /**
      * 获取评论表情是否开启
      */
-    getCommentEmojiEnabled(){
+    getCommentEmojiEnabled() {
       return this.getValue('comment.emoji_enabled') ?? true
     },
 
     /**
      * 获取我的反馈是否开启
      */
-    getMyFeedbackEnabled(){
+    getMyFeedbackEnabled() {
       return this.getValue('profile.my_feedback_enabled') ?? true
     },
 
     /**
      * 获取我的发布是否开启
      */
-    getPublishesEnabled(){
+    getPublishesEnabled() {
       return this.getValue('profile.my_publishes_enabled') ?? true
     },
 
     /**
      * 获取我的评论是否开启
      */
-    getMyCommentsEnabled(){
+    getMyCommentsEnabled() {
       return this.getValue('profile.my_comments_enabled') ?? true
     },
 
     /**
      * 获取我的收藏是否开启
      */
-    getMyFavoritesEnabled(){
+    getMyFavoritesEnabled() {
       return this.getValue('profile.my_favorites_enabled') ?? true
     },
 
@@ -474,7 +476,7 @@ export const useConfigStore = defineStore('config', {
     /**
      * 获取文章收藏数是否启用
      */
-    getFavoriteCountEnabled(){
+    getFavoriteCountEnabled() {
       return this.getValue('article_detail.favorite_count_enabled') ?? true
     },
 
@@ -482,56 +484,56 @@ export const useConfigStore = defineStore('config', {
      * 获取 TOC/回到顶部图标位置
      * @returns {'inner'|'outer'} inner：内容区右边缘，outer：左栏右边缘
      */
-    getTocPosition(){
+    getTocPosition() {
       return this.getValue('article_detail.toc_position') || 'outer'
     },
 
     /**
      * 获取文章列表浏览是否启用
      */
-    getListViewEnabled(){
+    getListViewEnabled() {
       return this.getValue('article_list.view_enabled') ?? true
     },
 
     /**
      * 获取文章列表收藏是否启用
      */
-    getListFavoriteEnabled(){
+    getListFavoriteEnabled() {
       return this.getValue('article_list.favorite_enabled') ?? true
     },
 
     /**
      * 获取文章列表评论是否启用
      */
-    getListCommentEnabled(){
+    getListCommentEnabled() {
       return this.getValue('article_list.comment_enabled') ?? true
     },
 
     /**
      * 获取文章列表加载方式
      */
-    getListLoadMode(){
+    getListLoadMode() {
       return this.getValue('article_list.load_mode')
     },
 
     /**
      * 获取滚动模式分页大小
      */
-    getListScrollPageSize(){
+    getListScrollPageSize() {
       return this.getValue('article_list.scroll_page_size') ?? 10
     },
 
     /**
      * 获取分页模式分页大小
      */
-    getListPaginationPageSize(){
+    getListPaginationPageSize() {
       return this.getValue('article_list.pagination_page_size') ?? 7
     },
 
     /**
      * 获取骨架屏标题占位行数
      */
-    getListTitleBoneCount(){
+    getListTitleBoneCount() {
       return this.getValue('article_list.title_bone_count') ?? 1
     },
 
@@ -539,7 +541,7 @@ export const useConfigStore = defineStore('config', {
      *
      * 获取 websocket 连接
      */
-    getWebsocketEnabled(){
+    getWebsocketEnabled() {
       return this.getValue('websocket.enabled') ?? true
     },
 
@@ -547,70 +549,137 @@ export const useConfigStore = defineStore('config', {
      *
      * 获取 websocket 后端连接
      */
-    getWebsocketBackendEnabled(){
+    getWebsocketBackendEnabled() {
       return this.getValue('websocket.backend_enabled') === true
     },
 
     /**
      * 获取公告开关
      */
-    getNoticeEnabled(){
+    getNoticeEnabled() {
       return this.getValue('notice.enabled') ?? true
     },
 
     /**
      * 获取公告 SSE 实时连接开关
      */
-    getNoticeSseEnabled(){
+    getNoticeSseEnabled() {
       return this.getValue('notice.sse_enabled') === true
     },
 
     /**
      * 获取公告不再提示级别
      */
-    getNoticeDismissedLevel(){
+    getNoticeDismissedLevel() {
       return this.getValue('notice.dismissed_level') || 'session'
     }
-
   },
 
   // ============================================================
   // 计算属性
   // ============================================================
   getters: {
-    carouselLimit()          { return this.getValue('article.carousel_limit') ?? 3 },
-    tagLimit()               { return this.getValue('article.tag_limit') ?? 16 },
-    isCodeBlockLineNumberEnabled() { return this.getValue('code_block.line_number_enabled') ?? true },
-    isCodeBlockScrollbarEnabled()  { return this.getValue('code_block.scrollbar_enabled') ?? false },
-    isNavFriendLinkEnabled()  { return this.getValue('nav.friend_link_enabled') === true },
-    isNavAboutEnabled()       { return this.getValue('nav.about_enabled') === true },
-    isUserLoginEnabled()      { return this.getValue('user.login_enabled') === true },
-    isUserOtherLoginEnabled() { return this.getValue('user.other_login_enabled') === true },
-    isArticleCommentEnabled()    { return this.getValue('comment.article_comment_enabled') === true },
-    isFriendLinkCommentEnabled() { return this.getValue('comment.friend_link_comment_enabled') === true },
-    childCommentLimit()       { return this.getValue('comment.child_comment_limit') ?? 3 },
-    childPageSize()           { return this.getValue('comment.child_page_size') ?? 7 },
-    parentPageSize()          { return this.getValue('comment.parent_page_size') ?? 10 },
-    isCommentEmojiEnabled()   { return this.getValue('comment.emoji_enabled') ?? true },
-    isMyFeedbackEnabled()     { return this.getValue('profile.my_feedback_enabled') ?? true },
-    isMyPublishesEnabled()    { return this.getValue('profile.my_publishes_enabled') ?? true },
-    isMyCommentsEnabled()     { return this.getValue('profile.my_comments_enabled') ?? true },
-    isMyFavoritesEnabled()    { return this.getValue('profile.my_favorites_enabled') ?? true },
-    currentArticleTheme()     { return this.getValue('article_detail.theme') === 0 ? 'github' : 'vuepress' },
-    isAnchorEnabled()         { return this.getValue('article_detail.anchor_enabled') ?? true },
-    isFavoriteCountEnabled()  { return this.getValue('article_detail.favorite_count_enabled') ?? true },
-    currentTocPosition()      { return this.getValue('article_detail.toc_position') || 'outer' },
-    isListViewEnabled()       { return this.getValue('article_list.view_enabled') ?? true },
-    isListFavoriteEnabled()   { return this.getValue('article_list.favorite_enabled') ?? true },
-    isListCommentEnabled()    { return this.getValue('article_list.comment_enabled') ?? true },
-    currentListLoadMode()     { return this.getValue('article_list.load_mode') === 'scroll' ? 'scroll' : 'pagination' },
-    scrollPageSize()          { return this.getValue('article_list.scroll_page_size') ?? 10 },
-    paginationPageSize()      { return this.getValue('article_list.pagination_page_size') ?? 7 },
-    titleBoneCount()          { return this.getValue('article_list.title_bone_count') ?? 1 },
-    isWebsocketEnabled()      { return this.getValue('websocket.enabled') ?? true },
-    isWebsocketBackendEnabled()      { return this.getValue('websocket.backend_enabled') === true },
-    isNoticeEnabled()         { return this.getValue('notice.enabled') ?? true },
-    isNoticeSseEnabled()      { return this.getValue('notice.sse_enabled') === true },
-    isNoticeDismissedLevel()  { return this.getValue('notice.dismissed_level') === 'session' ? 'session' : 'permanent' },
+    carouselLimit() {
+      return this.getValue('article.carousel_limit') ?? 3
+    },
+    tagLimit() {
+      return this.getValue('article.tag_limit') ?? 16
+    },
+    isCodeBlockLineNumberEnabled() {
+      return this.getValue('code_block.line_number_enabled') ?? true
+    },
+    isCodeBlockScrollbarEnabled() {
+      return this.getValue('code_block.scrollbar_enabled') ?? false
+    },
+    isNavFriendLinkEnabled() {
+      return this.getValue('nav.friend_link_enabled') === true
+    },
+    isNavAboutEnabled() {
+      return this.getValue('nav.about_enabled') === true
+    },
+    isUserLoginEnabled() {
+      return this.getValue('user.login_enabled') === true
+    },
+    isUserOtherLoginEnabled() {
+      return this.getValue('user.other_login_enabled') === true
+    },
+    isArticleCommentEnabled() {
+      return this.getValue('comment.article_comment_enabled') === true
+    },
+    isFriendLinkCommentEnabled() {
+      return this.getValue('comment.friend_link_comment_enabled') === true
+    },
+    childCommentLimit() {
+      return this.getValue('comment.child_comment_limit') ?? 3
+    },
+    childPageSize() {
+      return this.getValue('comment.child_page_size') ?? 7
+    },
+    parentPageSize() {
+      return this.getValue('comment.parent_page_size') ?? 10
+    },
+    isCommentEmojiEnabled() {
+      return this.getValue('comment.emoji_enabled') ?? true
+    },
+    isMyFeedbackEnabled() {
+      return this.getValue('profile.my_feedback_enabled') ?? true
+    },
+    isMyPublishesEnabled() {
+      return this.getValue('profile.my_publishes_enabled') ?? true
+    },
+    isMyCommentsEnabled() {
+      return this.getValue('profile.my_comments_enabled') ?? true
+    },
+    isMyFavoritesEnabled() {
+      return this.getValue('profile.my_favorites_enabled') ?? true
+    },
+    currentArticleTheme() {
+      return this.getValue('article_detail.theme') === 0 ? 'github' : 'vuepress'
+    },
+    isAnchorEnabled() {
+      return this.getValue('article_detail.anchor_enabled') ?? true
+    },
+    isFavoriteCountEnabled() {
+      return this.getValue('article_detail.favorite_count_enabled') ?? true
+    },
+    currentTocPosition() {
+      return this.getValue('article_detail.toc_position') || 'outer'
+    },
+    isListViewEnabled() {
+      return this.getValue('article_list.view_enabled') ?? true
+    },
+    isListFavoriteEnabled() {
+      return this.getValue('article_list.favorite_enabled') ?? true
+    },
+    isListCommentEnabled() {
+      return this.getValue('article_list.comment_enabled') ?? true
+    },
+    currentListLoadMode() {
+      return this.getValue('article_list.load_mode') === 'scroll' ? 'scroll' : 'pagination'
+    },
+    scrollPageSize() {
+      return this.getValue('article_list.scroll_page_size') ?? 10
+    },
+    paginationPageSize() {
+      return this.getValue('article_list.pagination_page_size') ?? 7
+    },
+    titleBoneCount() {
+      return this.getValue('article_list.title_bone_count') ?? 1
+    },
+    isWebsocketEnabled() {
+      return this.getValue('websocket.enabled') ?? true
+    },
+    isWebsocketBackendEnabled() {
+      return this.getValue('websocket.backend_enabled') === true
+    },
+    isNoticeEnabled() {
+      return this.getValue('notice.enabled') ?? true
+    },
+    isNoticeSseEnabled() {
+      return this.getValue('notice.sse_enabled') === true
+    },
+    isNoticeDismissedLevel() {
+      return this.getValue('notice.dismissed_level') === 'session' ? 'session' : 'permanent'
+    }
   }
 })

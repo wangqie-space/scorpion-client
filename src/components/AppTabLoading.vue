@@ -2,11 +2,7 @@
   <!-- ===== 异步 tab 加载占位 ===== -->
   <!-- 自身占高只用于内部居中；拦塌陷的下限在 AppProfileCenter 的 .v-window__container 上 -->
   <div class="tab-loading d-flex flex-column align-center justify-center">
-    <v-progress-circular
-      indeterminate
-      color="primary"
-      :size="display.mobile.value ? 32 : 40"
-    />
+    <v-progress-circular indeterminate color="primary" :size="display.mobile.value ? 32 : 40" />
     <span class="mt-3 text-caption text-grey">加载中...</span>
   </div>
 </template>

@@ -36,11 +36,7 @@
     </v-card-text>
 
     <v-card-text v-else class="text-center py-4">
-      <v-btn
-        color="primary"
-        variant="text"
-        @click="showLoginDialog"
-      >
+      <v-btn color="primary" variant="text" @click="showLoginDialog">
         <v-icon>mdi-login</v-icon>
         登录后参与评论
       </v-btn>
@@ -60,22 +56,14 @@
     </v-card-text>
 
     <v-card-text v-else class="pa-0">
-      <v-infinite-scroll
-        :height="'auto'"
-        :loading="scrollLoading"
-        @load="loadMoreComments"
-      >
+      <v-infinite-scroll :height="'auto'" :loading="scrollLoading" @load="loadMoreComments">
         <v-list lines="two" class="bg-transparent">
           <template v-for="comment in commentList" :key="comment.id">
             <v-list-item class="comment-item" :data-comment-id="comment.id">
               <template v-slot:prepend>
                 <v-avatar size="35">
                   <!-- 优先显示真实头像，没有则显示图标 -->
-                  <v-img
-                    v-if="comment.userAvatar"
-                    :src="comment.userAvatar"
-                    :alt="comment.username"
-                  ></v-img>
+                  <v-img v-if="comment.userAvatar" :src="comment.userAvatar" :alt="comment.username"></v-img>
                   <v-icon v-else size="28" :color="getAvatarColor(comment.createBy)">
                     {{ getAvatarIcon(comment.createBy) }}
                   </v-icon>
@@ -124,7 +112,6 @@
                   {{ comment.content }}
                 </template>
               </v-list-item-title>
-
             </v-list-item>
 
             <!-- 根评论回复输入框 -->
@@ -147,11 +134,7 @@
                     <template v-slot:prepend>
                       <v-avatar size="27">
                         <!-- 优先显示真实头像，没有则显示图标 -->
-                        <v-img
-                          v-if="child.userAvatar"
-                          :src="child.userAvatar"
-                          :alt="child.username"
-                        ></v-img>
+                        <v-img v-if="child.userAvatar" :src="child.userAvatar" :alt="child.username"></v-img>
                         <v-icon v-else size="20" :color="getAvatarColor(child.createBy)">
                           {{ getAvatarIcon(child.createBy) }}
                         </v-icon>
@@ -162,8 +145,13 @@
                       <div class="d-flex align-center mb-1">
                         <strong class="comment-username">{{ child.username || '匿名用户' }}</strong>
                         <span
-                          v-if="child.toCommentUserName && child.toCommentUserId !== -1 && child.toCommentId !== child.rootId"
-                          class="text-caption ms-1">
+                          v-if="
+                            child.toCommentUserName &&
+                            child.toCommentUserId !== -1 &&
+                            child.toCommentId !== child.rootId
+                          "
+                          class="text-caption ms-1"
+                        >
                           <strong class="comment-username">@ {{ child.toCommentUserName }}</strong>
                         </span>
                       </div>
@@ -178,37 +166,36 @@
                     </v-list-item-title>
 
                     <v-list-item-title class="text-body-2">
-                        <div class="d-flex align-center">
-                          <!-- 日期 -->
-                          <span class="text-caption text-grey">{{ formatTime(child.createTime) }}</span>
+                      <div class="d-flex align-center">
+                        <!-- 日期 -->
+                        <span class="text-caption text-grey">{{ formatTime(child.createTime) }}</span>
 
-                          <!-- 回复按钮 -->
-                          <v-btn
-                            icon
-                            size="x-small"
-                            variant="text"
-                            @click="startReply(child)"
-                            :loading="replyTarget?.id === child.id"
-                            title="回复"
-                          >
-                            <v-icon size="16">mdi-reply</v-icon>
-                          </v-btn>
+                        <!-- 回复按钮 -->
+                        <v-btn
+                          icon
+                          size="x-small"
+                          variant="text"
+                          @click="startReply(child)"
+                          :loading="replyTarget?.id === child.id"
+                          title="回复"
+                        >
+                          <v-icon size="16">mdi-reply</v-icon>
+                        </v-btn>
 
-                          <!-- 子评论删除按钮 -->
-                          <v-btn
-                            v-if="canDelete(child)"
-                            icon
-                            size="x-small"
-                            variant="text"
-                            @click="deleteComment(child)"
-                            :loading="deletingCommentId === child.id"
-                            :title="'删除评论'"
-                          >
-                            <v-icon size="16">mdi-delete-outline</v-icon>
-                          </v-btn>
-                        </div>
+                        <!-- 子评论删除按钮 -->
+                        <v-btn
+                          v-if="canDelete(child)"
+                          icon
+                          size="x-small"
+                          variant="text"
+                          @click="deleteComment(child)"
+                          :loading="deletingCommentId === child.id"
+                          :title="'删除评论'"
+                        >
+                          <v-icon size="16">mdi-delete-outline</v-icon>
+                        </v-btn>
+                      </div>
                     </v-list-item-title>
-
                   </v-list-item>
 
                   <AppReplyInput
@@ -240,33 +227,21 @@
                     查看更多
                   </v-btn>
 
-                  <v-btn
-                    variant="text"
-                    size="small"
-                    color="primary"
-                    @click="collapseChildren(comment)"
-                    class="mx-1"
-                  >
+                  <v-btn variant="text" size="small" color="primary" @click="collapseChildren(comment)" class="mx-1">
                     <v-icon size="16">mdi-chevron-up</v-icon>
                     收起
                   </v-btn>
                 </template>
 
                 <!-- 收起状态 -->
-                <v-btn
-                  v-else
-                  variant="text"
-                  size="small"
-                  color="primary"
-                  @click="expandChildren(comment)"
-                >
+                <v-btn v-else variant="text" size="small" color="primary" @click="expandChildren(comment)">
                   <v-icon size="16">mdi-chevron-down</v-icon>
                   查看剩余 {{ getRemainingCount(comment) }} 条回复
                 </v-btn>
               </div>
             </div>
 
-            <v-divider v-if="comment !== commentList[commentList.length-1]"></v-divider>
+            <v-divider v-if="comment !== commentList[commentList.length - 1]"></v-divider>
           </template>
         </v-list>
 
@@ -299,25 +274,11 @@
 
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn
-            variant="text"
-            @click="cancelDelete"
-            :disabled="isDeleting"
-          >
-            取消
-          </v-btn>
-          <v-btn
-            color="error"
-            variant="flat"
-            :loading="isDeleting"
-            @click="confirmDelete"
-          >
-            确认删除
-          </v-btn>
+          <v-btn variant="text" @click="cancelDelete" :disabled="isDeleting"> 取消 </v-btn>
+          <v-btn color="error" variant="flat" :loading="isDeleting" @click="confirmDelete"> 确认删除 </v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
-
   </v-card>
 </template>
 
@@ -328,7 +289,13 @@ import AppReplyInput from './AppReplyInput.vue'
 import { useUserStore } from '@/store/user'
 import { useConfigStore } from '@/store/config'
 import emitter from '@/utils/event-bus.js'
-import { getCommentsApi, addCommentApi, getChildCommentsApi, deleteCommentApi, getFriendLinkCommentApi } from '@/api/comment'
+import {
+  getCommentsApi,
+  addCommentApi,
+  getChildCommentsApi,
+  deleteCommentApi,
+  getFriendLinkCommentApi
+} from '@/api/comment'
 import { useDialogFontScale } from '@/composables/useDialogFontScale'
 
 // ============================================================
@@ -341,7 +308,7 @@ const props = defineProps({
     default: null
   },
   isComment: {
-    type: [Number, String],
+    type: [Number, String]
   },
   totalCount: {
     type: Number,
@@ -429,7 +396,7 @@ const initCommentChildren = (comment) => {
   comment.originalChildren = [...(comment.children || [])]
   comment.childTotal = comment.childTotal || 0
 
-    // 初始化缓存字段
+  // 初始化缓存字段
   comment.cachedChildren = null
   comment.cachedHasMore = false
 
@@ -464,7 +431,7 @@ const loadChildrenUpTo = async (comment, targetCount) => {
       const { children, total, hasMore } = res.data
       comment.childTotal = total
       comment.hasMoreChild = hasMore
-      comment.displayChildren = pageNum === 1 ? (children || []) : comment.displayChildren.concat(children || [])
+      comment.displayChildren = pageNum === 1 ? children || [] : comment.displayChildren.concat(children || [])
       // 子评论被删光了，或已到底
       if (!hasMore) return
     }
@@ -478,20 +445,22 @@ const loadChildrenUpTo = async (comment, targetCount) => {
 // 重载后恢复展开态：按展开时加载过的页数重新拉回。
 // 传数组而不是直接读 commentList：新数据要装配完才整体替换，此时它还没进 commentList
 const restoreExpandedChildren = async (expandedSnapshot, comments) => {
-  const targets = comments.filter(comment => {
+  const targets = comments.filter((comment) => {
     const loadedCount = expandedSnapshot.get(comment.id)
     return loadedCount > (comment.displayChildren?.length || 0)
   })
 
-  await Promise.all(targets.map(comment => {
-    comment.isChildExpanded = true
-    return loadChildrenUpTo(comment, expandedSnapshot.get(comment.id))
-  }))
+  await Promise.all(
+    targets.map((comment) => {
+      comment.isChildExpanded = true
+      return loadChildrenUpTo(comment, expandedSnapshot.get(comment.id))
+    })
+  )
 }
 
 // 回复后定点刷新目标根评论的子评论：整体重载会清空列表，把视口钳到顶部并丢掉已加载的分页
 const refreshCommentChildren = async (rootId) => {
-  const comment = commentList.value.find(item => item.id === rootId)
+  const comment = commentList.value.find((item) => item.id === rootId)
   // 目标不在当前列表，退回整体刷新
   if (!comment) return loadComments()
 
@@ -514,19 +483,15 @@ const refreshCommentChildren = async (rootId) => {
 // 平滑滚到指定评论（根评论与子评论都带 data-comment-id 锚点，id 全表唯一）。
 // block 默认居中；收起场景传 'nearest'，只做最小位移，配合 .comment-item 的 scroll-margin-top 避开吸顶导航
 const scrollToComment = (commentId, block = 'center') => {
-  document
-    .querySelector(`[data-comment-id="${commentId}"]`)
-    ?.scrollIntoView({ behavior: 'smooth', block })
+  document.querySelector(`[data-comment-id="${commentId}"]`)?.scrollIntoView({ behavior: 'smooth', block })
 }
 
 // 回复后平滑滚到自己的那条回复：子评论倒序，新回复排在目标根评论的最前
 const scrollToMyReply = async (rootId, content) => {
   await nextTick()
-  const comment = commentList.value.find(item => item.id === rootId)
+  const comment = commentList.value.find((item) => item.id === rootId)
   const myId = userStore.user?.id
-  const myReply = comment?.displayChildren?.find(
-    child => child.createBy === myId && child.content === content
-  )
+  const myReply = comment?.displayChildren?.find((child) => child.createBy === myId && child.content === content)
   // 待审 / 被拦截 / 静默丢弃的回复不在列表里，找不到就不滚
   if (myReply) scrollToComment(myReply.id)
 }
@@ -536,9 +501,7 @@ const scrollToMyReply = async (rootId, content) => {
 const scrollToMyComment = async (content) => {
   await nextTick()
   const myId = userStore.user?.id
-  const myComment = commentList.value.find(
-    comment => comment.createBy === myId && comment.content === content
-  )
+  const myComment = commentList.value.find((comment) => comment.createBy === myId && comment.content === content)
   // 待审 / 被拦截 / 静默丢弃的评论不在列表里，找不到就不滚
   if (myComment) scrollToComment(myComment.id, 'nearest')
 }
@@ -558,8 +521,8 @@ const initLoadComments = async () => {
   // 重载前记录展开态：重载后只剩打底条数，用户看不到刚发的回复
   const expandedSnapshot = new Map(
     commentList.value
-      .filter(comment => comment.isChildExpanded)
-      .map(comment => [comment.id, comment.displayChildren?.length || 0])
+      .filter((comment) => comment.isChildExpanded)
+      .map((comment) => [comment.id, comment.displayChildren?.length || 0])
   )
   // 用户已经翻到第几页。只拉第 1 页会把列表截短（翻到第 3 页删一条就被打回第 1 页）；
   // 换文章时由 watch 重置回 1
@@ -577,9 +540,10 @@ const initLoadComments = async () => {
 
     for (let pageNum = 1; pageNum <= loadedPages; pageNum++) {
       // 根据评论类型调用不同 API
-      const res = props.commentType === 'friendLink'
-        ? await getFriendLinkCommentApi(pageNum, pageSize.value)
-        : await getCommentsApi(pageNum, pageSize.value, props.articleId)
+      const res =
+        props.commentType === 'friendLink'
+          ? await getFriendLinkCommentApi(pageNum, pageSize.value)
+          : await getCommentsApi(pageNum, pageSize.value, props.articleId)
       if (res.code !== 200 || !res.data) break
 
       anyPageLoaded = true
@@ -597,7 +561,7 @@ const initLoadComments = async () => {
 
     // 先在新数组上装配好再一次性替换：中途不让 DOM 看到「打底态」，
     // 只有一次 patch，避免先塌回打底再展开的来回抖
-    newComments.forEach(comment => {
+    newComments.forEach((comment) => {
       initCommentChildren(comment)
     })
     await restoreExpandedChildren(expandedSnapshot, newComments)
@@ -641,7 +605,7 @@ const loadMoreComments = async ({ done }) => {
       }
 
       // 初始化新评论的子评论状态
-      newComments.forEach(comment => {
+      newComments.forEach((comment) => {
         initCommentChildren(comment)
       })
 
@@ -704,7 +668,6 @@ const expandChildren = async (comment) => {
       // 保存第一页数据到缓存
       comment.cachedChildren = [...comment.displayChildren]
       comment.cachedHasMore = hasMore
-
     }
   } catch (error) {
     console.error('加载子评论失败:', error)
@@ -717,7 +680,6 @@ const expandChildren = async (comment) => {
 
 // 收起子评论
 const collapseChildren = async (comment) => {
-
   // 保存当前显示的数据到缓存（用于后续恢复）
   if (comment.displayChildren && comment.displayChildren.length > 0) {
     comment.cachedChildren = [...comment.displayChildren]
@@ -812,7 +774,7 @@ const submitComment = async () => {
 
 // 开始回复
 const startReply = (comment) => {
-  if(!isLoggedIn.value){
+  if (!isLoggedIn.value) {
     // 未登录，直接触发登录弹窗（不弹 snackbar，与「登录后参与评论」入口保持一致）
     emitter.emit('loginDialogVisible', true)
     return
@@ -954,7 +916,7 @@ const confirmDelete = async () => {
   if (isDeleting.value) return
   if (!deletingCommentId.value) return
 
-   isDeleting.value = true
+  isDeleting.value = true
 
   try {
     const res = await deleteCommentApi(deletingCommentId.value)
@@ -974,15 +936,18 @@ const confirmDelete = async () => {
 // ============================================================
 // 监听
 // ============================================================
-watch(() => props.articleId, () => {
-  if (isCommentTypeEnabled()) {
-    // 换文章必须显式清空并回第 1 页：重载会按 currentPage 拉回已加载的页数，
-    // 不清会把上一篇的评论和页数带过来
-    commentList.value = []
-    currentPage.value = 1
-    loadComments()
+watch(
+  () => props.articleId,
+  () => {
+    if (isCommentTypeEnabled()) {
+      // 换文章必须显式清空并回第 1 页：重载会按 currentPage 拉回已加载的页数，
+      // 不清会把上一篇的评论和页数带过来
+      commentList.value = []
+      currentPage.value = 1
+      loadComments()
+    }
   }
-})
+)
 
 // 监听文章评论变化
 /* watch(() => configStore.comment?.article.comment_enabled, (newVal) => {

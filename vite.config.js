@@ -37,11 +37,9 @@ export default defineConfig(({ mode }) => {
       terserOptions: {
         compress: {
           drop_console: false,
-          pure_funcs: isProd
-            ? ['console.log', 'console.info', 'console.debug', 'console.trace']
-            : [],
-          drop_debugger: isProd,
-        },
+          pure_funcs: isProd ? ['console.log', 'console.info', 'console.debug', 'console.trace'] : [],
+          drop_debugger: isProd
+        }
       },
       // 手动拆包：把稳定第三方库拆成独立 chunk，配合 nginx immutable 缓存，发版后回访只重下变化的 app 包
       rollupOptions: {
@@ -50,17 +48,17 @@ export default defineConfig(({ mode }) => {
             vue: ['vue', 'vue-router', 'pinia', 'pinia-plugin-persistedstate'],
             vuetify: ['vuetify'],
             editor: ['@kangc/v-md-editor', 'prismjs', 'markdown-it', 'highlight.js'],
-            utils: ['axios', 'mitt'],
-          },
-        },
-      },
+            utils: ['axios', 'mitt']
+          }
+        }
+      }
     },
     optimizeDeps: {
       exclude: [
         'markdown-it-toc-done-right', // 明确排除这个包
         // 排除 vuetify 预构建：避免 optimizeDeps(esbuild) 预构建与 vite-plugin-vuetify 的
         // virtual sass 模块（resolveId 异步写入 / load 同步读取 tempFiles）在冷启动时竞态，导致 404
-        'vuetify',
+        'vuetify'
       ]
     },
     plugins: [
@@ -71,37 +69,33 @@ export default defineConfig(({ mode }) => {
           if (isProd && env.VITE_HOST) {
             return {
               html,
-              tags: [
-                { tag: 'link', attrs: { rel: 'preconnect', href: env.VITE_HOST }, injectTo: 'head-prepend' },
-              ],
+              tags: [{ tag: 'link', attrs: { rel: 'preconnect', href: env.VITE_HOST }, injectTo: 'head-prepend' }]
             }
           }
           return html
-        },
+        }
       },
       // 深色模式防刷新闪白：把主题背景色内联脚本注入 <head>（颜色来自 theme-config.js）
       {
         name: 'inject-theme-bg',
         transformIndexHtml() {
           return {
-            tags: [
-              { tag: 'script', children: themeBgScript, injectTo: 'head' },
-            ],
+            tags: [{ tag: 'script', children: themeBgScript, injectTo: 'head' }]
           }
-        },
+        }
       },
       vue(),
       vuetify({
-        autoImport: true,  // 必须启用自动导入
-        styles: { configFile: 'src/assets/styles/variables.scss' },// 可选，用于自定义变量
-      }),
+        autoImport: true, // 必须启用自动导入
+        styles: { configFile: 'src/assets/styles/variables.scss' } // 可选，用于自定义变量
+      })
     ],
     resolve: {
       alias: [
         { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
         // markdown-it 仅用 punycode 处理 IDN 域名且调用在 try/catch 内，换成本地透传实现可消除
         // Vite 的 node 内置外部化警告，行为不变
-        { find: /^punycode$/, replacement: fileURLToPath(new URL('./src/utils/punycode-stub.js', import.meta.url)) },
+        { find: /^punycode$/, replacement: fileURLToPath(new URL('./src/utils/punycode-stub.js', import.meta.url)) }
       ]
     },
     // 配置代理
@@ -110,7 +104,7 @@ export default defineConfig(({ mode }) => {
         // 把 /images 放在最前面，优先匹配
         '/images': {
           target: env.VITE_HOST,
-          changeOrigin: true,
+          changeOrigin: true
           // 确保转发时不丢失路径
           /* configure: (proxy, options) => {
             proxy.on('proxyReq', (proxyReq, req) => {
@@ -121,9 +115,9 @@ export default defineConfig(({ mode }) => {
         [env.VITE_API]: {
           target: env.VITE_HOST, // 后端服务器地址
           changeOrigin: true, // 是否改变请求域名
-          rewrite: (path) => path.replace(new RegExp(`^${env.VITE_API}`), '')// 将原有请求路径中的 api 替换为''
+          rewrite: (path) => path.replace(new RegExp(`^${env.VITE_API}`), '') // 将原有请求路径中的 api 替换为''
         }
       }
-    },
+    }
   }
 })

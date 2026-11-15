@@ -2,7 +2,6 @@
   <!-- ===== 回复输入框 ===== -->
   <div class="reply-input-wrapper" :class="{ 'child-reply-wrapper': isChildReply }">
     <div class="reply-input-container">
-
       <div class="reply-input-flex">
         <v-textarea
           v-model="internalContent"
@@ -20,14 +19,7 @@
         ></v-textarea>
         <div class="reply-actions">
           <AppEmojiPicker v-model="internalContent" :input-el="replyInputRef" />
-          <v-btn
-            class="ml-auto"
-            size="x-small"
-            variant="text"
-            @click="handleCancel"
-          >
-            取消
-          </v-btn>
+          <v-btn class="ml-auto" size="x-small" variant="text" @click="handleCancel"> 取消 </v-btn>
           <v-btn
             size="x-small"
             color="primary"
@@ -86,9 +78,12 @@ const replyInputRef = ref(null)
 // 内容监听
 // ============================================================
 // 监听外部内容变化
-watch(() => props.content, (newVal) => {
-  internalContent.value = newVal
-})
+watch(
+  () => props.content,
+  (newVal) => {
+    internalContent.value = newVal
+  }
+)
 
 // 监听内部内容变化，同步到外部
 watch(internalContent, (newVal) => {

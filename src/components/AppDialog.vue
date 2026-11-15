@@ -40,11 +40,7 @@
           {{ config.cancelText }}
         </v-btn>
 
-        <v-btn
-          :color="config.confirmColor"
-          :variant="config.confirmVariant"
-          @click="handleConfirm"
-        >
+        <v-btn :color="config.confirmColor" :variant="config.confirmVariant" @click="handleConfirm">
           {{ config.confirmText }}
         </v-btn>
       </v-card-actions>
@@ -78,7 +74,7 @@ const config = reactive({
   confirmText: '确定',
   confirmColor: 'primary',
   confirmVariant: 'flat',
-  useMarkdown: false,  // 是否使用 Markdown
+  useMarkdown: false, // 是否使用 Markdown
   onConfirm: null,
   onCancel: null
 })

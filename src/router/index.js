@@ -19,38 +19,42 @@ const SHOW_DEMO_PAGES = ['development', 'local-cookie'].includes(import.meta.env
 
 // 路由规则
 const routes = [
-    { path: "/", component: AppLayout, children: [
-        { path: "", component: AppIndex },
-        { path: "/friendLink", component: AppFriendLink },
-        { path: "/about", component: AppAbout },
-        { path: "/404", name: 'NotFound', component: AppNotFound },
-        { path: "/test", name: 'test', component: AppTest },
-        {
-            path: '/profile',
-            name: 'Profile',
-            component: AppProfileCenter,
-            // 需登录访问：守卫按 meta 判定，不再比较 path 字面量
-            // routeLoading：懒加载 chunk + 守卫 await verifyLogin 期间无任何反馈
-            meta: { requiresAuth: true, routeLoading: true }
-        },
-        { path: "/detail/:id", name: 'detail', component: AppDetail, props: true },
-        { path: '/:pathMatch(.*)*', redirect: '/404' },
-    ] }
+  {
+    path: '/',
+    component: AppLayout,
+    children: [
+      { path: '', component: AppIndex },
+      { path: '/friendLink', component: AppFriendLink },
+      { path: '/about', component: AppAbout },
+      { path: '/404', name: 'NotFound', component: AppNotFound },
+      { path: '/test', name: 'test', component: AppTest },
+      {
+        path: '/profile',
+        name: 'Profile',
+        component: AppProfileCenter,
+        // 需登录访问：守卫按 meta 判定，不再比较 path 字面量
+        // routeLoading：懒加载 chunk + 守卫 await verifyLogin 期间无任何反馈
+        meta: { requiresAuth: true, routeLoading: true }
+      },
+      { path: '/detail/:id', name: 'detail', component: AppDetail, props: true },
+      { path: '/:pathMatch(.*)*', redirect: '/404' }
+    ]
+  }
 ]
 
 // 创建路由对象
 
 const router = createRouter({
-    history: createWebHistory(import.meta.env.VITE_ROUTER_URL), // 采用 html5 路由模式
-    routes,
-    // 传了 scrollBehavior，vue-router 才置 scrollRestoration = manual 并接管滚动；
-    // 不传则刷新时由浏览器恢复位置，afterEach 里的 scrollTo 拦不住
-    scrollBehavior(to, from, savedPosition) {
-      // 首次导航（F5、直接开链接）回顶，不认浏览器的恢复点
-      if (from === START_LOCATION) return { top: 0 }
-      // 回退/前进恢复离开前的位置，其余跳转回顶
-      return savedPosition || { top: 0 }
-    }
+  history: createWebHistory(import.meta.env.VITE_ROUTER_URL), // 采用 html5 路由模式
+  routes,
+  // 传了 scrollBehavior，vue-router 才置 scrollRestoration = manual 并接管滚动；
+  // 不传则刷新时由浏览器恢复位置，afterEach 里的 scrollTo 拦不住
+  scrollBehavior(to, from, savedPosition) {
+    // 首次导航（F5、直接开链接）回顶，不认浏览器的恢复点
+    if (from === START_LOCATION) return { top: 0 }
+    // 回退/前进恢复离开前的位置，其余跳转回顶
+    return savedPosition || { top: 0 }
+  }
 })
 
 // 配置管理
@@ -67,7 +71,7 @@ const loadClientConfig = async (forceRefresh = false) => {
   const now = Date.now()
 
   // 检查缓存是否有效（非强制刷新 且 已加载 且 未过期）
-  if (!forceRefresh && configLoaded && (now - lastLoadTime) < CONFIG_CACHE_DURATION) {
+  if (!forceRefresh && configLoaded && now - lastLoadTime < CONFIG_CACHE_DURATION) {
     return Promise.resolve()
   }
 
@@ -100,14 +104,14 @@ const loadClientConfig = async (forceRefresh = false) => {
  * 都能命中该路由记录，但 route.path 保留 URL 原样，用字面量比较会漏判
  * @param {import('vue-router').RouteLocationNormalized} route
  */
-export const requiresLogin = (route) => route.matched.some(record => record.meta.requiresAuth)
+export const requiresLogin = (route) => route.matched.some((record) => record.meta.requiresAuth)
 
 /**
  * 判断路由是否命中指定路径的路由记录（matched 判定，兼容大小写与尾斜杠写法）
  * @param {import('vue-router').RouteLocationNormalized} route
  * @param {String} path 路由声明时的 path
  */
-const matchesRoutePath = (route, path) => route.matched.some(record => record.path === path)
+const matchesRoutePath = (route, path) => route.matched.some((record) => record.path === path)
 
 // 注册在业务守卫之前，窗口要连 loadClientConfig 那段一起盖住
 router.beforeEach((to) => {
@@ -118,8 +122,7 @@ router.afterEach(() => stopRouteLoading())
 router.onError(() => stopRouteLoading())
 
 // 添加路由守卫
-router.beforeEach(async(to, from, next) => {
-
+router.beforeEach(async (to, from, next) => {
   console.log('==================== 路由前置守卫执行 ====================')
 
   // 加载配置（非强制刷新）

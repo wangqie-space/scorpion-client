@@ -3,11 +3,7 @@
   <!-- 不加遮罩：遮罩底过深会压掉 primary 对比度，别加回来 -->
   <v-overlay :model-value="routeLoading" :scrim="false" persistent class="align-center justify-center">
     <div class="d-flex flex-column align-center">
-      <v-progress-circular
-        indeterminate
-        color="primary"
-        :size="display.mobile.value ? 32 : 40"
-      />
+      <v-progress-circular indeterminate color="primary" :size="display.mobile.value ? 32 : 40" />
       <span class="mt-3 text-caption">加载中...</span>
     </div>
   </v-overlay>

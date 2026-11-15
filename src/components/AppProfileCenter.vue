@@ -1,15 +1,12 @@
 <template>
-  <v-container class="profile-center py-6" :style="{ '--profile-center-scale': handleFontScale, '--empty-state-scale': handleFontScale }">
-      <div>
-        <!-- 使用动态 direction 属性 -->
-        <v-sheet>
-          <v-tabs
-          v-model="tab"
-          color="primary"
-          direction="horizontal"
-          grow
-          class="mb-4"
-        >
+  <v-container
+    class="profile-center py-6"
+    :style="{ '--profile-center-scale': handleFontScale, '--empty-state-scale': handleFontScale }"
+  >
+    <div>
+      <!-- 使用动态 direction 属性 -->
+      <v-sheet>
+        <v-tabs v-model="tab" color="primary" direction="horizontal" grow class="mb-4">
           <v-tab value="profile">
             <v-icon class="mt-1 mr-2">mdi-account</v-icon>
             个人资料
@@ -30,18 +27,16 @@
             <v-icon class="mt-1 mr-2">mdi-heart</v-icon>
             我的收藏
           </v-tab>
-          </v-tabs>
-        </v-sheet>
+        </v-tabs>
+      </v-sheet>
 
-        <v-divider></v-divider>
+      <v-divider></v-divider>
 
-        <v-sheet elevation="2" rounded="lg"
-         style="overflow: hidden; min-width: 0;"
-        >
+      <v-sheet elevation="2" rounded="lg" style="overflow: hidden; min-width: 0">
         <v-tabs-window v-model="tab">
           <!-- ===== 个人资料 Tab ===== -->
           <v-tabs-window-item value="profile">
-              <AppProfile @profile-saved="handleProfileSaved" ref="profileRef" />
+            <AppProfile @profile-saved="handleProfileSaved" ref="profileRef" />
           </v-tabs-window-item>
 
           <!-- ===== 我的反馈 Tab ===== -->
@@ -68,9 +63,16 @@
               :get-item-id="(item) => item.id"
             >
               <template #column-title="{ item }">
-                <router-link :to="`/detail/${item.id}`"
-                class="text-decoration-none text-primary"
-                    style="display: inline-block; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+                <router-link
+                  :to="`/detail/${item.id}`"
+                  class="text-decoration-none text-primary"
+                  style="
+                    display: inline-block;
+                    max-width: 220px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                  "
                 >
                   {{ item.title }}
                 </router-link>
@@ -90,7 +92,14 @@
               </template>
 
               <template #column-actions="{ item }">
-                <v-btn icon variant="text" size="small" color="red" class="app-icon-btn" @click="postListRef?.deleteItem?.(item)">
+                <v-btn
+                  icon
+                  variant="text"
+                  size="small"
+                  color="red"
+                  class="app-icon-btn"
+                  @click="postListRef?.deleteItem?.(item)"
+                >
                   <v-icon>mdi-delete</v-icon>
                 </v-btn>
               </template>
@@ -116,7 +125,7 @@
               delete-confirm-content="确定要删除这条评论吗？"
               :get-item-id="(item) => item.commentId || item.id"
             >
-                <!-- 自定义前置图标 -->
+              <!-- 自定义前置图标 -->
               <template #card-prepend="{ item }">
                 <v-avatar :size="40 * handleFontScale" color="grey-lighten-2">
                   <v-icon :size="24 * handleFontScale">mdi-comment</v-icon>
@@ -134,9 +143,7 @@
               </template>
 
               <!-- 自定义副标题（时间 + 文章信息） -->
-              <template #card-subtitle="{ item }">
-                发布于 {{ item.createTime }}
-              </template>
+              <template #card-subtitle="{ item }"> 发布于 {{ item.createTime }} </template>
 
               <!-- 自定义操作按钮 -->
               <template #card-append="{ item }">
@@ -175,10 +182,7 @@
             >
               <!-- 自定义标题列 -->
               <template #column-title="{ item }">
-                <router-link
-                  :to="`/detail/${item.articleId}`"
-                  class="text-decoration-none text-primary"
-                >
+                <router-link :to="`/detail/${item.articleId}`" class="text-decoration-none text-primary">
                   {{ item.title }}
                 </router-link>
               </template>
@@ -209,9 +213,8 @@
             </AppContentList>
           </v-tabs-window-item>
         </v-tabs-window>
-        </v-sheet>
-      </div>
-
+      </v-sheet>
+    </div>
   </v-container>
 </template>
 
@@ -230,12 +233,12 @@ import AppTabLoading from './AppTabLoading.vue'
 const AppContentList = defineAsyncComponent({
   loader: () => import('./AppContentList.vue'),
   loadingComponent: AppTabLoading,
-  delay: 200, // 命中缓存时几乎立即返回，不延迟会闪一下占位
+  delay: 200 // 命中缓存时几乎立即返回，不延迟会闪一下占位
 })
 const AppFeedbackList = defineAsyncComponent({
   loader: () => import('./AppFeedbackList.vue'),
   loadingComponent: AppTabLoading,
-  delay: 200,
+  delay: 200
 })
 
 const configStore = useConfigStore()
@@ -285,7 +288,7 @@ const favoriteHeaders = [
   { title: '标题', key: 'title', align: 'start' },
   // { title: '作者', key: 'author' },
   // { title: '收藏时间', key: 'createdAt' },
-  { title: '操作', key: 'actions', sortable: false, align: 'end'  }
+  { title: '操作', key: 'actions', sortable: false, align: 'end' }
 ]
 
 // ============================================================
@@ -419,11 +422,9 @@ watch(tab, (newTab) => {
   width: 100%;
 }
 
-:deep(.full-width-pagination .v-pagination__item,
-.full-width-pagination .v-pagination__navigation ) {
-  flex: 1;  /* 让所有项均匀分配剩余空间 */
+:deep(.full-width-pagination .v-pagination__item, .full-width-pagination .v-pagination__navigation) {
+  flex: 1; /* 让所有项均匀分配剩余空间 */
   max-width: calc(100% / 8); /* 根据 total-visible 调整 */
   margin: 0 !important; /* 移除默认外边距 */
 }
-
 </style>

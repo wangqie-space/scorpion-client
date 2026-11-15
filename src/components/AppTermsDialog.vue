@@ -16,12 +16,7 @@
         <!-- 骨架屏：Markdown 加载中 -->
         <div v-if="!markdownReady" class="terms-skeleton">
           <v-skeleton-loader type="heading" class="terms-skeleton-title" />
-          <v-skeleton-loader
-            v-for="n in skeletonLineGroups"
-            :key="n"
-            type="sentences"
-            class="terms-skeleton-lines"
-          />
+          <v-skeleton-loader v-for="n in skeletonLineGroups" :key="n" type="sentences" class="terms-skeleton-lines" />
         </div>
 
         <!-- 真实内容：Markdown 渲染 -->
@@ -62,7 +57,7 @@ const mdTheme = computed(() => configStore.getArticleTheme())
 const props = defineProps({
   modelValue: { type: Boolean, default: false },
   title: { type: String, default: '' },
-  content: { type: String, default: '' },
+  content: { type: String, default: '' }
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -71,7 +66,7 @@ const emit = defineEmits(['update:modelValue'])
 // 渲染
 // ============================================================
 // 响应式 max-width
-const dialogMaxWidth = computed(() => display.mobile.value ? '92%' : 600)
+const dialogMaxWidth = computed(() => (display.mobile.value ? '92%' : 600))
 
 // 骨架屏：Markdown 是否加载完成
 const markdownReady = ref(false)
@@ -89,7 +84,10 @@ const loadMarkdown = async (force = false) => {
   try {
     // 组件已加载则复用，否则（或主题切换强制刷新）重新创建
     if (!MarkdownPreviewComponent.value || force) {
-      MarkdownPreviewComponent.value = await createMarkdownPreview(configStore.getArticleTheme(), configStore.isCodeBlockLineNumberEnabled)
+      MarkdownPreviewComponent.value = await createMarkdownPreview(
+        configStore.getArticleTheme(),
+        configStore.isCodeBlockLineNumberEnabled
+      )
     }
     // 内容就绪后随机停留一段时间再展示正文
     const seconds = SKELETON_DELAY_SECONDS[Math.floor(Math.random() * SKELETON_DELAY_SECONDS.length)]
@@ -103,12 +101,20 @@ const loadMarkdown = async (force = false) => {
 }
 
 // 配置的编辑器主题变化（github↔vuepress）时强制重新加载 Markdown
-watch(() => configStore.getArticleTheme(), () => {
-  if (visible.value) loadMarkdown(true)
-})
+watch(
+  () => configStore.getArticleTheme(),
+  () => {
+    if (visible.value) loadMarkdown(true)
+  }
+)
 
 // v-model 双向同步
-watch(() => props.modelValue, (val) => { visible.value = val })
+watch(
+  () => props.modelValue,
+  (val) => {
+    visible.value = val
+  }
+)
 watch(visible, (val) => {
   emit('update:modelValue', val)
   // 打开弹窗时预加载 Markdown，加载期间展示骨架屏
@@ -118,7 +124,9 @@ watch(visible, (val) => {
 // ============================================================
 // 事件处理
 // ============================================================
-const handleClose = () => { visible.value = false }
+const handleClose = () => {
+  visible.value = false
+}
 </script>
 
 <style scoped lang="scss">
@@ -239,7 +247,11 @@ const handleClose = () => { visible.value = false }
 @media (max-width: 959.98px) {
   .detail-panel :deep(.github-markdown-body),
   .detail-panel :deep(.vuepress-markdown-body) {
-    p, li, blockquote, td, th {
+    p,
+    li,
+    blockquote,
+    td,
+    th {
       font-size: 14px !important;
     }
   }
