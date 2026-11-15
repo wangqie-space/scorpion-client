@@ -49,6 +49,17 @@
       margin-left: 0;
       margin-right: 0;
       border-radius: 0;
+
+      // 行号栏 3.5rem 在窄屏占宽过大，收窄到 2.25rem；pre 左边距保持「行号栏 + 16px」
+      &.line-numbers-mode {
+        &::after,
+        .line-numbers-wrapper {
+          width: 2.25rem !important;
+        }
+        pre {
+          padding-left: 3.25rem !important;
+        }
+      }
     }
   }
 }
