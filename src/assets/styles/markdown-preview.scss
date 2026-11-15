@@ -233,6 +233,16 @@
   }
 }
 
+// ===== 代码块滚动条开关（admin.code_block.scrollbar_enabled） =====
+// html 上的类由 App.vue 跟随配置同步
+html.code-block-scrollbar-hidden .v-md-editor-preview pre {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 // ===== 代码块复制按钮 =====
 .v-md-copy-code-btn {
   background-color: rgb(var(--v-theme-primary), 0.7) !important;

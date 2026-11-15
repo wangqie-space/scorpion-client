@@ -12,7 +12,7 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
+import { onMounted, watch } from 'vue'
 import AppSnackbar from './components/AppSnackbar.vue'
 import AppDialog from './components/AppDialog.vue'
 import AppRouteLoading from './components/AppRouteLoading.vue'
@@ -30,6 +30,13 @@ const userStore = useUserStore()
 
 // 初始化 WebSocket
 const { initWebSocketListener } = useWebSocket()
+
+// 代码块滚动条开关：同步到根元素，供 markdown-preview.scss 隐藏代码块滚动条
+watch(
+  () => configStore.isCodeBlockScrollbarEnabled,
+  (enabled) => document.documentElement.classList.toggle('code-block-scrollbar-hidden', !enabled),
+  { immediate: true }
+)
 
 // ============================================================
 // 生命周期

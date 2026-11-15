@@ -61,6 +61,7 @@ const _groupKeys = {
     'article.carousel_limit',
     'article.tag_limit',
     'code_block.line_number_enabled',
+    'code_block.scrollbar_enabled',
     'captcha.client_enabled',
     'captcha.client_register_type',
     'captcha.client_login_type',
@@ -208,6 +209,8 @@ export const useConfigStore = defineStore('config', {
       code_block: {
         // 代码块是否显示行号
         line_number_enabled: true,
+        // 代码块是否显示滚动条
+        scrollbar_enabled: false,
       },
       captcha: {
         // 用户端验证码总开关
@@ -297,6 +300,13 @@ export const useConfigStore = defineStore('config', {
      */
     getCodeBlockLineNumberEnabled(){
       return this.getValue('code_block.line_number_enabled') ?? true
+    },
+
+    /**
+     * 获取代码块是否显示滚动条
+     */
+    getCodeBlockScrollbarEnabled(){
+      return this.getValue('code_block.scrollbar_enabled') ?? false
     },
 
     /**
@@ -571,6 +581,7 @@ export const useConfigStore = defineStore('config', {
     carouselLimit()          { return this.getValue('article.carousel_limit') ?? 3 },
     tagLimit()               { return this.getValue('article.tag_limit') ?? 16 },
     isCodeBlockLineNumberEnabled() { return this.getValue('code_block.line_number_enabled') ?? true },
+    isCodeBlockScrollbarEnabled()  { return this.getValue('code_block.scrollbar_enabled') ?? false },
     isNavFriendLinkEnabled()  { return this.getValue('nav.friend_link_enabled') === true },
     isNavAboutEnabled()       { return this.getValue('nav.about_enabled') === true },
     isUserLoginEnabled()      { return this.getValue('user.login_enabled') === true },
