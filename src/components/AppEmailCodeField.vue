@@ -47,9 +47,10 @@
 </template>
 
 <script setup>
-import { ref, onUnmounted } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useDisplay } from 'vuetify'
 import { emailCodeSendApi } from '@/api/email'
+import { useEmailCooldown } from '@/utils/emailCooldown'
 
 // ============================================================
 // 数据
@@ -88,21 +89,38 @@ const display = useDisplay()
 // 邮箱输入框 ref（发送前只校验邮箱这一个字段）
 const emailFieldRef = ref(null)
 
+const { start: startCooldown, remaining } = useEmailCooldown()
+
 // 倒计时秒数 / 发送中标记
 const countdown = ref(0) // 倒计时秒数
 const isSending = ref(false) // 是否正在发送验证码
 let countdownTimer = null // 倒计时定时器引用，onUnmounted 清理
 
-// ============================================================
-// 生命周期
-// ============================================================
-// 组件卸载时清理定时器，防止内存泄漏
-onUnmounted(() => {
+// 倒计时跟随邮箱共享，切换视图后仍能恢复剩余秒数
+const syncCountdown = () => {
+  countdown.value = remaining(props.email)
+  if (countdown.value > 0) {
+    startTicker()
+  } else {
+    stopTicker()
+  }
+}
+
+const startTicker = () => {
+  if (countdownTimer) return
+  countdownTimer = setInterval(syncCountdown, 1000)
+}
+
+const stopTicker = () => {
   if (countdownTimer) {
     clearInterval(countdownTimer)
     countdownTimer = null
   }
-})
+}
+
+watch(() => props.email, syncCountdown)
+onMounted(syncCountdown)
+onUnmounted(stopTicker)
 
 // ============================================================
 // 表单校验
@@ -123,7 +141,7 @@ const codeRules = [(v) => !!v || '请输入验证码', (v) => /^\d{6}$/.test(v) 
 // ============================================================
 
 /**
- * 发送验证码：只校验邮箱字段，成功后启动 60 秒倒计时
+ * 发送验证码：只校验邮箱字段，成功后启动按邮箱共享的 60 秒冷却
  */
 const handleSendCode = async () => {
   // 直接调字段级 validate（Vuetify 输入框暴露 validate()），无需经过外层表单
@@ -138,21 +156,16 @@ const handleSendCode = async () => {
     // 调用发送验证码的接口
     await emailCodeSendApi({ email: props.email, type: props.type })
 
-    // 发送成功后启动倒计时
-    countdown.value = 60
-    countdownTimer = setInterval(() => {
-      if (countdown.value <= 1) {
-        clearInterval(countdownTimer)
-        countdownTimer = null
-        countdown.value = 0
-        isSending.value = false
-      } else {
-        countdown.value--
-      }
-    }, 1000)
+    startCooldown(props.email)
+    syncCountdown()
   } catch (error) {
+    // 本地无计时（刷新/多设备）时，命中服务端限流也补上冷却
+    if (String(error).includes('发送过于频繁')) {
+      startCooldown(props.email)
+      syncCountdown()
+    }
     console.error('发送验证码失败:', error)
-    countdown.value = 0
+  } finally {
     isSending.value = false
   }
 }
