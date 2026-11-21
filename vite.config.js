@@ -53,6 +53,13 @@ export default defineConfig(({ mode }) => {
         }
       }
     },
+    // Vite 5 默认走 Sass 旧版 JS API，sass 1.80+ 每编译一个模块就刷一遍 legacy-js-api 警告
+    css: {
+      preprocessorOptions: {
+        sass: { api: 'modern' },
+        scss: { api: 'modern' }
+      }
+    },
     optimizeDeps: {
       exclude: [
         'markdown-it-toc-done-right', // 明确排除这个包
